@@ -22,7 +22,7 @@ A flexible Home Assistant automation blueprint for time-based control of lights,
 
 ## Development
 
-The design is documented in [docs/blueprint-design.md](docs/blueprint-design.md). The first implementation will prioritize predictable behavior and safe handling of overlapping schedules.
+The design is documented in [docs/blueprint-design.md](docs/blueprint-design.md), with setup instructions in [docs/installation-and-usage.md](docs/installation-and-usage.md). The first blueprint is an early development version and should be tested with a harmless switch before being used for important devices.
 
 ## License
 
