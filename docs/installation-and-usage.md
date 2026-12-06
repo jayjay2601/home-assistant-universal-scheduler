@@ -35,9 +35,9 @@ A negative sun offset means before the event; a positive offset means after it. 
 
 ## Configure a season
 
-Each schedule has its own **Season** setting and a custom name field for your own reference. Home Assistant keeps the remaining field headings numbered (Schedule 1–3); the custom name does not dynamically rename those headings.
+Each schedule has a custom name field for your own reference. Home Assistant keeps the remaining field headings numbered (Schedule 1–3); the custom name does not dynamically rename those headings.
 
-Each schedule has its own **Season** setting:
+The **Season** setting is configured separately for each schedule:
 
 - **All year** (default): no date restriction.
 - **Monday after Totensonntag to January 6**: calculates the Christmas season automatically each year. Totensonntag is the Sunday before the first Sunday of Advent; the season starts on the following Monday. January 6 is included.
