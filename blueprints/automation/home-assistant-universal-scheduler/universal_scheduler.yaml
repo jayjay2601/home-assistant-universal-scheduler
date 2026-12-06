@@ -38,7 +38,8 @@ blueprint:
               domain: input_boolean
         slot_1_season_mode:
           name: Zeitplan 1 – Saison
-          description: Die Option „Montag nach Totensonntag bis 6. Januar“ eignet sich z. B. für Weihnachtsbeleuchtung: Der Zeitraum beginnt automatisch am Montag nach Totensonntag und endet am 6. Januar. Alternativ kannst du einen manuellen Datumsbereich wählen oder den Zeitplan ganzjährig aktiv lassen.
+          description: >-
+            Die Option „Montag nach Totensonntag bis 6. Januar“ eignet sich z. B. für Weihnachtsbeleuchtung: Der Zeitraum beginnt automatisch am Montag nach Totensonntag und endet am 6. Januar. Alternativ kannst du einen manuellen Datumsbereich wählen oder den Zeitplan ganzjährig aktiv lassen.
           default: none
           selector:
             select:
@@ -164,7 +165,8 @@ blueprint:
               domain: input_boolean
         slot_2_season_mode:
           name: Zeitplan 2 – Saison
-          description: Die Option „Montag nach Totensonntag bis 6. Januar“ eignet sich z. B. für Weihnachtsbeleuchtung: Der Zeitraum beginnt automatisch am Montag nach Totensonntag und endet am 6. Januar. Alternativ kannst du einen manuellen Datumsbereich wählen oder den Zeitplan ganzjährig aktiv lassen.
+          description: >-
+            Die Option „Montag nach Totensonntag bis 6. Januar“ eignet sich z. B. für Weihnachtsbeleuchtung: Der Zeitraum beginnt automatisch am Montag nach Totensonntag und endet am 6. Januar. Alternativ kannst du einen manuellen Datumsbereich wählen oder den Zeitplan ganzjährig aktiv lassen.
           default: none
           selector:
             select:
@@ -290,7 +292,8 @@ blueprint:
               domain: input_boolean
         slot_3_season_mode:
           name: Zeitplan 3 – Saison
-          description: Die Option „Montag nach Totensonntag bis 6. Januar“ eignet sich z. B. für Weihnachtsbeleuchtung: Der Zeitraum beginnt automatisch am Montag nach Totensonntag und endet am 6. Januar. Alternativ kannst du einen manuellen Datumsbereich wählen oder den Zeitplan ganzjährig aktiv lassen.
+          description: >-
+            Die Option „Montag nach Totensonntag bis 6. Januar“ eignet sich z. B. für Weihnachtsbeleuchtung: Der Zeitraum beginnt automatisch am Montag nach Totensonntag und endet am 6. Januar. Alternativ kannst du einen manuellen Datumsbereich wählen oder den Zeitplan ganzjährig aktiv lassen.
           default: none
           selector:
             select:
