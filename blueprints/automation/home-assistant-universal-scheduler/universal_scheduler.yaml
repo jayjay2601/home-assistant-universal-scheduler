@@ -1374,11 +1374,7 @@ variables:
         {% if s.season_mode == 'manual' %}
           {% set season_start = as_datetime(s.season_start).date() %}
           {% set season_end = as_datetime(s.season_end).date() %}
-          {% if season_end >= season_start %}
-            {% set season_active = season_start <= start_date <= season_end %}
-          {% else %}
-            {% set season_active = start_date >= season_start or start_date <= season_end %}
-          {% endif %}
+          {% set season_active = season_start <= start_date <= season_end %}
         {% elif s.season_mode == 'totensonntag' %}
           {% set season_ns = namespace(active=false) %}
           {% for season_year in [start_date.year - 1, start_date.year] %}
