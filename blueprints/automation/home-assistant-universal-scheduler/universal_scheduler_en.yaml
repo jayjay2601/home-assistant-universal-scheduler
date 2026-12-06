@@ -383,3 +383,178 @@ blueprint:
           mode: box
   
   
+mode: single
+max_exceeded: silent
+
+trigger:
+  - platform: time_pattern
+    minutes: "/1"
+  - platform: homeassistant
+    event: start
+  - platform: state
+    entity_id: !input global_enabled_entity
+  - platform: state
+    entity_id: !input slot_1_enabled_entity
+  - platform: state
+    entity_id: !input slot_2_enabled_entity
+  - platform: state
+    entity_id: !input slot_3_enabled_entity
+
+variables:
+  global_enabled_entity: !input global_enabled_entity
+  global_enabled: "{{ is_state(global_enabled_entity, 'on') }}"
+  slot_1_enabled_entity: !input slot_1_enabled_entity
+  slot_2_enabled_entity: !input slot_2_enabled_entity
+  slot_3_enabled_entity: !input slot_3_enabled_entity
+  schedules:
+    - enabled: "{{ is_state(slot_1_enabled_entity, 'on') }}"
+      label: !input slot_1_name
+      season_mode: !input slot_1_season_mode
+      season_start: !input slot_1_season_start
+      season_end: !input slot_1_season_end
+      entities: !input slot_1_entities
+      days: !input slot_1_days
+      start_mode: !input slot_1_start_mode
+      start_time: !input slot_1_start_time
+      start_offset: !input slot_1_start_offset
+      end_mode: !input slot_1_end_mode
+      end_time: !input slot_1_end_time
+      end_offset: !input slot_1_end_offset
+    - enabled: "{{ is_state(slot_2_enabled_entity, 'on') }}"
+      label: !input slot_2_name
+      season_mode: !input slot_2_season_mode
+      season_start: !input slot_2_season_start
+      season_end: !input slot_2_season_end
+      entities: !input slot_2_entities
+      days: !input slot_2_days
+      start_mode: !input slot_2_start_mode
+      start_time: !input slot_2_start_time
+      start_offset: !input slot_2_start_offset
+      end_mode: !input slot_2_end_mode
+      end_time: !input slot_2_end_time
+      end_offset: !input slot_2_end_offset
+    - enabled: "{{ is_state(slot_3_enabled_entity, 'on') }}"
+      label: !input slot_3_name
+      season_mode: !input slot_3_season_mode
+      season_start: !input slot_3_season_start
+      season_end: !input slot_3_season_end
+      entities: !input slot_3_entities
+      days: !input slot_3_days
+      start_mode: !input slot_3_start_mode
+      start_time: !input slot_3_start_time
+      start_offset: !input slot_3_start_offset
+      end_mode: !input slot_3_end_mode
+      end_time: !input slot_3_end_time
+      end_offset: !input slot_3_end_offset
+  managed_entities: >-
+    {% set ns = namespace(items=[]) %}
+    {% for s in schedules if s.enabled | bool %}
+      {% for e in s.entities %}
+        {% if e not in ns.items %}{% set ns.items = ns.items + [e] %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+    {{ ns.items }}
+  desired_entities: >-
+    {% set ns = namespace(items=[]) %}
+    {% set now_ts = as_timestamp(now()) %}
+    {% set today = now().date() %}
+    {% set nr_raw = state_attr('sun.sun', 'next_rising') %}
+    {% set nsun_raw = state_attr('sun.sun', 'next_setting') %}
+    {% set nr = as_local(as_datetime(nr_raw)) if nr_raw else none %}
+    {% set nsun = as_local(as_datetime(nsun_raw)) if nsun_raw else none %}
+    {% if nr is not none %}
+      {% set sunrise_today = nr if nr.date() == today else nr - timedelta(days=1) %}
+    {% else %}
+      {% set sunrise_today = none %}
+    {% endif %}
+    {% if nsun is not none %}
+      {% set sunset_today = nsun if nsun.date() == today else nsun - timedelta(days=1) %}
+    {% else %}
+      {% set sunset_today = none %}
+    {% endif %}
+    {% for s in schedules if s.enabled | bool and s.entities | length > 0 %}
+      {% for day_delta in [0, -1] %}
+        {% set start_date = today + timedelta(days=day_delta) %}
+        {% set season_active = true %}
+        {% if s.season_mode == 'manual' %}
+          {% set season_start = as_datetime(s.season_start).date() %}
+          {% set season_end = as_datetime(s.season_end).date() %}
+          {% set season_active = season_start <= start_date <= season_end %}
+        {% elif s.season_mode == 'totensonntag' %}
+          {% set season_ns = namespace(active=false) %}
+          {% for season_year in [start_date.year - 1, start_date.year] %}
+            {% set nov27 = now().replace(year=season_year, month=11, day=27).date() %}
+            {% set first_advent = nov27 + timedelta(days=(6 - nov27.weekday()) % 7) %}
+            {% set season_start = first_advent - timedelta(days=6) %}
+            {% set season_end = now().replace(year=season_year + 1, month=1, day=6).date() %}
+            {% if season_start <= start_date <= season_end %}
+              {% set season_ns.active = true %}
+            {% endif %}
+          {% endfor %}
+          {% set season_active = season_ns.active %}
+        {% endif %}
+        {% set weekday = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][start_date.weekday()] %}
+        {% if season_active and weekday in s.days %}
+          {% if s.start_mode == 'time' %}
+            {% set start_dt = strptime(start_date|string ~ ' ' ~ s.start_time, '%Y-%m-%d %H:%M:%S') %}
+            {% set start_ts = as_timestamp(start_dt) %}
+          {% elif s.start_mode == 'sunrise' and sunrise_today is not none %}
+            {% set start_ts = as_timestamp(sunrise_today + timedelta(days=day_delta, minutes=s.start_offset)) %}
+          {% elif s.start_mode == 'sunset' and sunset_today is not none %}
+            {% set start_ts = as_timestamp(sunset_today + timedelta(days=day_delta, minutes=s.start_offset)) %}
+          {% else %}
+            {% set start_ts = none %}
+          {% endif %}
+          {% if s.end_mode == 'time' %}
+            {% set end_date = start_date + timedelta(days=1) if s.end_time <= s.start_time else start_date %}
+            {% set end_dt = strptime(end_date|string ~ ' ' ~ s.end_time, '%Y-%m-%d %H:%M:%S') %}
+            {% set end_ts = as_timestamp(end_dt) %}
+          {% elif s.end_mode == 'sunrise' and sunrise_today is not none %}
+            {% set end_dt = sunrise_today + timedelta(days=day_delta, minutes=s.end_offset) %}
+            {% set end_ts = as_timestamp(end_dt) %}
+          {% elif s.end_mode == 'sunset' and sunset_today is not none %}
+            {% set end_dt = sunset_today + timedelta(days=day_delta, minutes=s.end_offset) %}
+            {% set end_ts = as_timestamp(end_dt) %}
+          {% else %}
+            {% set end_ts = none %}
+          {% endif %}
+          {% if start_ts is not none and end_ts is not none %}
+            {% if end_ts <= start_ts %}
+              {% set end_dt = end_dt + timedelta(days=1) %}
+              {% set end_ts = as_timestamp(end_dt) %}
+            {% endif %}
+            {% if now_ts >= start_ts and now_ts < end_ts %}
+              {% for e in s.entities %}
+                {% if e not in ns.items %}{% set ns.items = ns.items + [e] %}{% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+    {{ ns.items }}
+  entities_to_turn_off: >-
+    {% set desired = desired_entities if global_enabled | bool else [] %}
+    {{ managed_entities | reject('in', desired) | list }}
+
+condition: []
+
+action:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ global_enabled | bool }}"
+          - condition: template
+            value_template: "{{ desired_entities | count > 0 }}"
+        sequence:
+          - service: homeassistant.turn_on
+            target:
+              entity_id: "{{ desired_entities }}"
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ entities_to_turn_off | count > 0 }}"
+        sequence:
+          - service: homeassistant.turn_off
+            target:
+              entity_id: "{{ entities_to_turn_off }}"
