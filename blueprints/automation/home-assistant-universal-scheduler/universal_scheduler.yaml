@@ -1368,33 +1368,32 @@ variables:
       {% set sunset_today = none %}
     {% endif %}
     {% for s in schedules if s.enabled | bool and s.entities | length > 0 %}
-      {% set season_active = true %}
-      {% if s.season_mode == 'manual' %}
-        {% set season_start = as_datetime(s.season_start).date() %}
-        {% set season_end = as_datetime(s.season_end).date() %}
-        {% if season_end >= season_start %}
-          {% set season_active = season_start <= today <= season_end %}
-        {% else %}
-          {% set season_active = today >= season_start or today <= season_end %}
-        {% endif %}
-      {% elif s.season_mode == 'totensonntag' %}
-        {% set season_ns = namespace(active=false) %}
-        {% for season_year in [now().year - 1, now().year] %}
-          {% set nov27 = now().replace(year=season_year, month=11, day=27).date() %}
-          {% set first_advent = nov27 + timedelta(days=(6 - nov27.weekday()) % 7) %}
-          {% set season_start = first_advent - timedelta(days=6) %}
-          {% set season_end = now().replace(year=season_year + 1, month=1, day=6).date() %}
-          {% if season_start <= today <= season_end %}
-            {% set season_ns.active = true %}
-          {% endif %}
-        {% endfor %}
-        {% set season_active = season_ns.active %}
-      {% endif %}
-      {% if season_active %}
       {% for day_delta in [0, -1] %}
         {% set start_date = today + timedelta(days=day_delta) %}
+        {% set season_active = true %}
+        {% if s.season_mode == 'manual' %}
+          {% set season_start = as_datetime(s.season_start).date() %}
+          {% set season_end = as_datetime(s.season_end).date() %}
+          {% if season_end >= season_start %}
+            {% set season_active = season_start <= start_date <= season_end %}
+          {% else %}
+            {% set season_active = start_date >= season_start or start_date <= season_end %}
+          {% endif %}
+        {% elif s.season_mode == 'totensonntag' %}
+          {% set season_ns = namespace(active=false) %}
+          {% for season_year in [start_date.year - 1, start_date.year] %}
+            {% set nov27 = now().replace(year=season_year, month=11, day=27).date() %}
+            {% set first_advent = nov27 + timedelta(days=(6 - nov27.weekday()) % 7) %}
+            {% set season_start = first_advent - timedelta(days=6) %}
+            {% set season_end = now().replace(year=season_year + 1, month=1, day=6).date() %}
+            {% if season_start <= start_date <= season_end %}
+              {% set season_ns.active = true %}
+            {% endif %}
+          {% endfor %}
+          {% set season_active = season_ns.active %}
+        {% endif %}
         {% set weekday = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][start_date.weekday()] %}
-        {% if weekday in s.days %}
+        {% if season_active and weekday in s.days %}
           {% if s.start_mode == 'time' %}
             {% set start_dt = strptime(start_date|string ~ ' ' ~ s.start_time, '%Y-%m-%d %H:%M:%S') %}
             {% set start_ts = as_timestamp(start_dt) %}
@@ -1431,7 +1430,6 @@ variables:
           {% endif %}
         {% endif %}
       {% endfor %}
-      {% endif %}
     {% endfor %}
     {{ ns.items }}
   entities_to_turn_off: >-
