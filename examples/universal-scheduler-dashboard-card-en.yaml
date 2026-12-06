@@ -12,17 +12,3 @@ entities:
     name: Schedule 2
   - entity: input_boolean.universal_scheduler_schedule_3
     name: Schedule 3
-  - entity: input_boolean.universal_scheduler_schedule_4
-    name: Schedule 4
-  - entity: input_boolean.universal_scheduler_schedule_5
-    name: Schedule 5
-  - entity: input_boolean.universal_scheduler_schedule_6
-    name: Schedule 6
-  - entity: input_boolean.universal_scheduler_schedule_7
-    name: Schedule 7
-  - entity: input_boolean.universal_scheduler_schedule_8
-    name: Schedule 8
-  - entity: input_boolean.universal_scheduler_schedule_9
-    name: Schedule 9
-  - entity: input_boolean.universal_scheduler_schedule_10
-    name: Schedule 10
