@@ -4,7 +4,7 @@ A flexible Home Assistant automation blueprint for time-based control of lights,
 
 > **Status:** Early development. The blueprint supports ten schedules and dashboard-controlled `input_boolean` helpers. Test it with a harmless switch before using it for important devices.
 
-## Planned features
+## Features
 
 - Multiple independent schedule slots, each with its own target entities.
 - Fixed clock times and sunrise/sunset triggers with positive or negative offsets.
