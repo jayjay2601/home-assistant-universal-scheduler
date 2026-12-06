@@ -12,17 +12,3 @@ entities:
     name: Zeitplan 2
   - entity: input_boolean.universal_scheduler_schedule_3
     name: Zeitplan 3
-  - entity: input_boolean.universal_scheduler_schedule_4
-    name: Zeitplan 4
-  - entity: input_boolean.universal_scheduler_schedule_5
-    name: Zeitplan 5
-  - entity: input_boolean.universal_scheduler_schedule_6
-    name: Zeitplan 6
-  - entity: input_boolean.universal_scheduler_schedule_7
-    name: Zeitplan 7
-  - entity: input_boolean.universal_scheduler_schedule_8
-    name: Zeitplan 8
-  - entity: input_boolean.universal_scheduler_schedule_9
-    name: Zeitplan 9
-  - entity: input_boolean.universal_scheduler_schedule_10
-    name: Zeitplan 10
