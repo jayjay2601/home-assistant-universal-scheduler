@@ -38,7 +38,7 @@ blueprint:
               domain: input_boolean
         slot_1_season_mode:
           name: Schedule 1 – season
-          description: Restrict this schedule to a season, or leave it active all year.
+          description: The “Monday after Totensonntag to January 6” option is useful for Christmas lights, for example: the period starts automatically on the Monday after Totensonntag and ends on January 6. Alternatively, choose a manual date range or leave the schedule active all year.
           default: none
           selector:
             select:
@@ -164,7 +164,7 @@ blueprint:
               domain: input_boolean
         slot_2_season_mode:
           name: Schedule 2 – season
-          description: Restrict this schedule to a season, or leave it active all year.
+          description: The “Monday after Totensonntag to January 6” option is useful for Christmas lights, for example: the period starts automatically on the Monday after Totensonntag and ends on January 6. Alternatively, choose a manual date range or leave the schedule active all year.
           default: none
           selector:
             select:
@@ -290,7 +290,7 @@ blueprint:
               domain: input_boolean
         slot_3_season_mode:
           name: Schedule 3 – season
-          description: Restrict this schedule to a season, or leave it active all year.
+          description: The “Monday after Totensonntag to January 6” option is useful for Christmas lights, for example: the period starts automatically on the Monday after Totensonntag and ends on January 6. Alternatively, choose a manual date range or leave the schedule active all year.
           default: none
           selector:
             select:
