@@ -23,12 +23,71 @@ Each of the ten slots has its own:
 
 A negative sun offset means before the event; a positive offset means after it. Fixed-time fields are used only when the corresponding trigger is set to **Fixed time**.
 
+## Create the dashboard switches
+
+The blueprint uses Home Assistant `input_boolean` helpers for live dashboard control. Create these helpers first under **Settings → Devices & services → Helpers → Create helper → Toggle**.
+
+Create eleven toggle helpers and use the following entity IDs (set the suggested entity ID in each helper's settings):
+
+| Purpose | Suggested entity ID |
+|---|---|
+| Master scheduler | `input_boolean.universal_scheduler_enabled` |
+| Schedule 1 | `input_boolean.universal_scheduler_schedule_1` |
+| Schedule 2 | `input_boolean.universal_scheduler_schedule_2` |
+| Schedule 3 | `input_boolean.universal_scheduler_schedule_3` |
+| Schedule 4 | `input_boolean.universal_scheduler_schedule_4` |
+| Schedule 5 | `input_boolean.universal_scheduler_schedule_5` |
+| Schedule 6 | `input_boolean.universal_scheduler_schedule_6` |
+| Schedule 7 | `input_boolean.universal_scheduler_schedule_7` |
+| Schedule 8 | `input_boolean.universal_scheduler_schedule_8` |
+| Schedule 9 | `input_boolean.universal_scheduler_schedule_9` |
+| Schedule 10 | `input_boolean.universal_scheduler_schedule_10` |
+
+For a safe first test, leave the master and all schedule helpers **off**. When creating the automation from the blueprint, select the matching helper in **Master enable helper** and in each **Schedule N – enable helper** field. These helper selectors are separate from the schedule's times and target entities.
+
+### Add the switches to a dashboard
+
+Add a **Manual card** to a dashboard and paste this YAML:
+
+```yaml
+type: entities
+title: Universal Scheduler
+show_header_toggle: false
+entities:
+  - entity: input_boolean.universal_scheduler_enabled
+    name: Scheduler master
+  - type: section
+    label: Individual schedules
+  - entity: input_boolean.universal_scheduler_schedule_1
+    name: Schedule 1
+  - entity: input_boolean.universal_scheduler_schedule_2
+    name: Schedule 2
+  - entity: input_boolean.universal_scheduler_schedule_3
+    name: Schedule 3
+  - entity: input_boolean.universal_scheduler_schedule_4
+    name: Schedule 4
+  - entity: input_boolean.universal_scheduler_schedule_5
+    name: Schedule 5
+  - entity: input_boolean.universal_scheduler_schedule_6
+    name: Schedule 6
+  - entity: input_boolean.universal_scheduler_schedule_7
+    name: Schedule 7
+  - entity: input_boolean.universal_scheduler_schedule_8
+    name: Schedule 8
+  - entity: input_boolean.universal_scheduler_schedule_9
+    name: Schedule 9
+  - entity: input_boolean.universal_scheduler_schedule_10
+    name: Schedule 10
+```
+
+Changing any of the eleven helper switches triggers an immediate recalculation; the one-minute timer remains as a backup and for schedule-boundary updates.
+
 ## Important behavior
 
-- The automation recalculates the schedule every minute and after Home Assistant starts.
+- The automation recalculates after any dashboard helper changes, every minute, and after Home Assistant starts.
 - An entity requested by at least one active schedule is turned on.
 - An entity is turned off only when it is assigned to an enabled slot but no enabled slot currently requests it. This prevents overlapping enabled schedules from switching an entity off too early.
-- The master enable toggle turns off entities currently managed by enabled slots.
+- The master helper turns off entities currently managed by enabled slots. Turning an individual schedule helper off removes that slot from control but does not forcibly turn its entities off.
 - Disabling an individual slot removes it from the managed set. It therefore stops controlling its entities but does not forcibly turn them off. Turn the entities off manually if needed.
 - The blueprint controls power state only; it does not restore previous states or arbitrate with manual actions and unrelated automations.
 - Sun-based schedules require Home Assistant's Sun integration (`sun.sun`).
