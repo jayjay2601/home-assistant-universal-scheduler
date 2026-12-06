@@ -1044,7 +1044,7 @@ variables:
     {% for s in schedules if s.enabled and s.entities | length > 0 %}
       {% for day_delta in [0, -1] %}
         {% set start_date = today + timedelta(days=day_delta) %}
-        {% set weekday = start_date.strftime('%a') | lower %}
+        {% set weekday = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][start_date.weekday()] %}
         {% if weekday in s.days %}
           {% if s.start_mode == 'time' %}
             {% set start_dt = strptime(start_date|string ~ ' ' ~ s.start_time, '%Y-%m-%d %H:%M:%S') %}
