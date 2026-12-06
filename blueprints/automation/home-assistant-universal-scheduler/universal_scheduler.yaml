@@ -6,7 +6,7 @@ blueprint:
     intervals. Entities remain on while any enabled schedule currently
     requests them. Evaluated once per minute.
   domain: automation
-  author: Community / ChatGPT
+  author: jayjay2601
   source_url: https://github.com/jayjay2601/home-assistant-universal-scheduler
   input:
     global_enabled:
