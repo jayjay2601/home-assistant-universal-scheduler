@@ -2,11 +2,11 @@
 
 A flexible Home Assistant automation blueprint for time-based control of lights, switches, plugs, and other entities. German and English interface versions are provided.
 
-> **Status:** Early development. The blueprint supports ten schedules and dashboard-controlled `input_boolean` helpers. Test it with a harmless switch before using it for important devices.
+> **Status:** Early development. The blueprint supports three schedules and dashboard-controlled `input_boolean` helpers. Test it with a harmless switch before using it for important devices.
 
 ## Features
 
-- Multiple independent schedule slots, each with its own target entities.
+- Three independent schedule slots, each with its own target entities.
 - Fixed clock times and sunrise/sunset triggers with positive or negative offsets.
 - Individual weekday selection per schedule.
 - Optional per-schedule seasonal restrictions: automatic Totensonntag-to-January-6 season or manual date range.
