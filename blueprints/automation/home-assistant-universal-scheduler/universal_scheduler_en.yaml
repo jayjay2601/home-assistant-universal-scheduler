@@ -38,7 +38,7 @@ blueprint:
               domain: input_boolean
         slot_1_season_mode:
           name: Schedule 1 – season
-          description: The “Monday after Totensonntag to January 6” option is useful for Christmas lights, for example: the period starts automatically on the Monday after Totensonntag and ends on January 6. Alternatively, choose a manual date range or leave the schedule active all year.
+          description: The Christmas season option is useful for seasonal lighting, for example. It runs every year from December 1 through January 6. Alternatively, choose a manual date range or leave the schedule active all year.
           default: none
           selector:
             select:
@@ -47,8 +47,8 @@ blueprint:
                   value: none
                 - label: Manual date range
                   value: manual
-                - label: Monday after Totensonntag to January 6
-                  value: totensonntag
+                - label: Christmas season (December 1 – January 6)
+                  value: christmas
         slot_1_season_start:
           name: Schedule 1 – manual season start
           description: Used only when season is set to Manual date range.
@@ -164,7 +164,7 @@ blueprint:
               domain: input_boolean
         slot_2_season_mode:
           name: Schedule 2 – season
-          description: The “Monday after Totensonntag to January 6” option is useful for Christmas lights, for example: the period starts automatically on the Monday after Totensonntag and ends on January 6. Alternatively, choose a manual date range or leave the schedule active all year.
+          description: The Christmas season option is useful for seasonal lighting, for example. It runs every year from December 1 through January 6. Alternatively, choose a manual date range or leave the schedule active all year.
           default: none
           selector:
             select:
@@ -173,8 +173,8 @@ blueprint:
                   value: none
                 - label: Manual date range
                   value: manual
-                - label: Monday after Totensonntag to January 6
-                  value: totensonntag
+                - label: Christmas season (December 1 – January 6)
+                  value: christmas
         slot_2_season_start:
           name: Schedule 2 – manual season start
           description: Used only when season is set to Manual date range.
@@ -290,7 +290,7 @@ blueprint:
               domain: input_boolean
         slot_3_season_mode:
           name: Schedule 3 – season
-          description: The “Monday after Totensonntag to January 6” option is useful for Christmas lights, for example: the period starts automatically on the Monday after Totensonntag and ends on January 6. Alternatively, choose a manual date range or leave the schedule active all year.
+          description: The Christmas season option is useful for seasonal lighting, for example. It runs every year from December 1 through January 6. Alternatively, choose a manual date range or leave the schedule active all year.
           default: none
           selector:
             select:
@@ -299,8 +299,8 @@ blueprint:
                   value: none
                 - label: Manual date range
                   value: manual
-                - label: Monday after Totensonntag to January 6
-                  value: totensonntag
+                - label: Christmas season (December 1 – January 6)
+                  value: christmas
         slot_3_season_start:
           name: Schedule 3 – manual season start
           description: Used only when season is set to Manual date range.
@@ -494,13 +494,11 @@ variables:
           {% set season_start = as_datetime(s.season_start).date() %}
           {% set season_end = as_datetime(s.season_end).date() %}
           {% set season_active = season_start <= start_date <= season_end %}
-        {% elif s.season_mode == 'totensonntag' %}
+        {% elif s.season_mode == 'christmas' %}
           {% set season_ns = namespace(active=false) %}
           {% for season_year in [start_date.year - 1, start_date.year] %}
-            {% set nov27 = now().replace(year=season_year, month=11, day=27).date() %}
-            {% set first_advent = nov27 + timedelta(days=(6 - nov27.weekday()) % 7) %}
-            {% set season_start = first_advent - timedelta(days=6) %}
-            {% set season_end = now().replace(year=season_year + 1, month=1, day=6).date() %}
+            {% set season_start = strptime(season_year|string ~ '-12-01', '%Y-%m-%d').date() %}
+            {% set season_end = strptime((season_year + 1)|string ~ '-01-06', '%Y-%m-%d').date() %}
             {% if season_start <= start_date <= season_end %}
               {% set season_ns.active = true %}
             {% endif %}
