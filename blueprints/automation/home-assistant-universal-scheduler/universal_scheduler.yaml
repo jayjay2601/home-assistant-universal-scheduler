@@ -1,100 +1,100 @@
 blueprint:
-  name: Universal Scheduler (10 schedules)
+  name: Universeller Zeitplaner (10 Zeitpläne)
   description: >-
-    Controls up to ten independent entity schedules using fixed times or
-    sunrise/sunset with offsets. Supports weekday selection and overnight
-    intervals. Entities remain on while any enabled schedule currently
-    requests them. Dashboard input_boolean helpers provide live global and
-    per-schedule controls; also evaluated every minute as a backup.
+    Steuert bis zu zehn unabhängige Zeitpläne für Entitäten mit festen Uhrzeiten oder
+    Sonnenaufgang/Sonnenuntergang mit Zeitverschiebung. Unterstützt die Auswahl von Wochentagen und Zeiträume über Mitternacht.
+    Entitäten bleiben eingeschaltet, solange mindestens ein aktivierter Zeitplan sie anfordert.
+    Dashboard-Schalter (input_boolean) ermöglichen die sofortige globale und
+    zeitplanspezifische Steuerung. Zusätzlich erfolgt jede Minute eine Prüfung.
   domain: automation
   author: jayjay2601
   source_url: https://github.com/jayjay2601/home-assistant-universal-scheduler
   input:
     global_enabled_entity:
-      name: Master enable helper
-      description: Select the input_boolean helper used as the global scheduler switch.
+      name: Hauptschalter (Helper)
+      description: Wähle den input_boolean-Helper für den globalen Ein-/Ausschalter.
       selector:
         entity:
           domain: input_boolean
 
     slot_1_enabled_entity:
-      name: Schedule 1 – enable helper
-      description: Select the input_boolean helper for this schedule's dashboard switch.
+      name: Zeitplan 1 – Aktivierungs-Helper
+      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
       selector:
         entity:
           domain: input_boolean
     slot_1_season_mode:
-      name: Schedule 1 – season
-      description: Restrict this schedule to a season, or leave it active all year.
+      name: Zeitplan 1 – Saison
+      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
       default: none
       selector:
         select:
           options:
-            - label: All year
+            - label: Ganzjährig
               value: none
-            - label: Manual date range
+            - label: Manueller Datumsbereich
               value: manual
-            - label: Monday after Totensonntag to January 6
+            - label: Montag nach Totensonntag bis 6. Januar
               value: totensonntag
     slot_1_season_start:
-      name: Schedule 1 – manual season start
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 1 – Saisonbeginn (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-01"
       selector:
         date:
     slot_1_season_end:
-      name: Schedule 1 – manual season end
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 1 – Saisonende (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-06"
       selector:
         date:
     slot_1_entities:
-      name: Schedule 1 – target entities
+      name: Zeitplan 1 – Ziel-Entitäten
       default: []
       selector:
         entity:
           multiple: true
     slot_1_days:
-      name: Schedule 1 – weekdays
+      name: Zeitplan 1 – Wochentage
       default: [mon, tue, wed, thu, fri, sat, sun]
       selector:
         select:
           multiple: true
           options:
-            - label: Monday
+            - label: Montag
               value: mon
-            - label: Tuesday
+            - label: Dienstag
               value: tue
-            - label: Wednesday
+            - label: Mittwoch
               value: wed
-            - label: Thursday
+            - label: Donnerstag
               value: thu
-            - label: Friday
+            - label: Freitag
               value: fri
-            - label: Saturday
+            - label: Samstag
               value: sat
-            - label: Sunday
+            - label: Sonntag
               value: sun
     slot_1_start_mode:
-      name: Schedule 1 – start trigger
+      name: Zeitplan 1 – Startauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_1_start_time:
-      name: Schedule 1 – start time (if fixed)
+      name: Zeitplan 1 – Startzeit (bei fester Uhrzeit)
       default: "06:00:00"
       selector:
         time:
     slot_1_start_offset:
-      name: Schedule 1 – start sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 1 – Zeitverschiebung Start (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -104,25 +104,25 @@ blueprint:
           unit_of_measurement: min
           mode: box
     slot_1_end_mode:
-      name: Schedule 1 – end trigger
+      name: Zeitplan 1 – Endauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_1_end_time:
-      name: Schedule 1 – end time (if fixed)
+      name: Zeitplan 1 – Endzeit (bei fester Uhrzeit)
       default: "23:00:00"
       selector:
         time:
     slot_1_end_offset:
-      name: Schedule 1 – end sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 1 – Zeitverschiebung Ende (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -134,83 +134,83 @@ blueprint:
   
   
     slot_2_enabled_entity:
-      name: Schedule 2 – enable helper
-      description: Select the input_boolean helper for this schedule's dashboard switch.
+      name: Zeitplan 2 – Aktivierungs-Helper
+      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
       selector:
         entity:
           domain: input_boolean
     slot_2_season_mode:
-      name: Schedule 2 – season
-      description: Restrict this schedule to a season, or leave it active all year.
+      name: Zeitplan 2 – Saison
+      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
       default: none
       selector:
         select:
           options:
-            - label: All year
+            - label: Ganzjährig
               value: none
-            - label: Manual date range
+            - label: Manueller Datumsbereich
               value: manual
-            - label: Monday after Totensonntag to January 6
+            - label: Montag nach Totensonntag bis 6. Januar
               value: totensonntag
     slot_2_season_start:
-      name: Schedule 2 – manual season start
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 2 – Saisonbeginn (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-01"
       selector:
         date:
     slot_2_season_end:
-      name: Schedule 2 – manual season end
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 2 – Saisonende (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-06"
       selector:
         date:
     slot_2_entities:
-      name: Schedule 2 – target entities
+      name: Zeitplan 2 – Ziel-Entitäten
       default: []
       selector:
         entity:
           multiple: true
     slot_2_days:
-      name: Schedule 2 – weekdays
+      name: Zeitplan 2 – Wochentage
       default: [mon, tue, wed, thu, fri, sat, sun]
       selector:
         select:
           multiple: true
           options:
-            - label: Monday
+            - label: Montag
               value: mon
-            - label: Tuesday
+            - label: Dienstag
               value: tue
-            - label: Wednesday
+            - label: Mittwoch
               value: wed
-            - label: Thursday
+            - label: Donnerstag
               value: thu
-            - label: Friday
+            - label: Freitag
               value: fri
-            - label: Saturday
+            - label: Samstag
               value: sat
-            - label: Sunday
+            - label: Sonntag
               value: sun
     slot_2_start_mode:
-      name: Schedule 2 – start trigger
+      name: Zeitplan 2 – Startauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_2_start_time:
-      name: Schedule 2 – start time (if fixed)
+      name: Zeitplan 2 – Startzeit (bei fester Uhrzeit)
       default: "06:00:00"
       selector:
         time:
     slot_2_start_offset:
-      name: Schedule 2 – start sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 2 – Zeitverschiebung Start (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -220,25 +220,25 @@ blueprint:
           unit_of_measurement: min
           mode: box
     slot_2_end_mode:
-      name: Schedule 2 – end trigger
+      name: Zeitplan 2 – Endauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_2_end_time:
-      name: Schedule 2 – end time (if fixed)
+      name: Zeitplan 2 – Endzeit (bei fester Uhrzeit)
       default: "23:00:00"
       selector:
         time:
     slot_2_end_offset:
-      name: Schedule 2 – end sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 2 – Zeitverschiebung Ende (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -250,83 +250,83 @@ blueprint:
   
   
     slot_3_enabled_entity:
-      name: Schedule 3 – enable helper
-      description: Select the input_boolean helper for this schedule's dashboard switch.
+      name: Zeitplan 3 – Aktivierungs-Helper
+      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
       selector:
         entity:
           domain: input_boolean
     slot_3_season_mode:
-      name: Schedule 3 – season
-      description: Restrict this schedule to a season, or leave it active all year.
+      name: Zeitplan 3 – Saison
+      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
       default: none
       selector:
         select:
           options:
-            - label: All year
+            - label: Ganzjährig
               value: none
-            - label: Manual date range
+            - label: Manueller Datumsbereich
               value: manual
-            - label: Monday after Totensonntag to January 6
+            - label: Montag nach Totensonntag bis 6. Januar
               value: totensonntag
     slot_3_season_start:
-      name: Schedule 3 – manual season start
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 3 – Saisonbeginn (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-01"
       selector:
         date:
     slot_3_season_end:
-      name: Schedule 3 – manual season end
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 3 – Saisonende (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-06"
       selector:
         date:
     slot_3_entities:
-      name: Schedule 3 – target entities
+      name: Zeitplan 3 – Ziel-Entitäten
       default: []
       selector:
         entity:
           multiple: true
     slot_3_days:
-      name: Schedule 3 – weekdays
+      name: Zeitplan 3 – Wochentage
       default: [mon, tue, wed, thu, fri, sat, sun]
       selector:
         select:
           multiple: true
           options:
-            - label: Monday
+            - label: Montag
               value: mon
-            - label: Tuesday
+            - label: Dienstag
               value: tue
-            - label: Wednesday
+            - label: Mittwoch
               value: wed
-            - label: Thursday
+            - label: Donnerstag
               value: thu
-            - label: Friday
+            - label: Freitag
               value: fri
-            - label: Saturday
+            - label: Samstag
               value: sat
-            - label: Sunday
+            - label: Sonntag
               value: sun
     slot_3_start_mode:
-      name: Schedule 3 – start trigger
+      name: Zeitplan 3 – Startauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_3_start_time:
-      name: Schedule 3 – start time (if fixed)
+      name: Zeitplan 3 – Startzeit (bei fester Uhrzeit)
       default: "06:00:00"
       selector:
         time:
     slot_3_start_offset:
-      name: Schedule 3 – start sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 3 – Zeitverschiebung Start (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -336,25 +336,25 @@ blueprint:
           unit_of_measurement: min
           mode: box
     slot_3_end_mode:
-      name: Schedule 3 – end trigger
+      name: Zeitplan 3 – Endauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_3_end_time:
-      name: Schedule 3 – end time (if fixed)
+      name: Zeitplan 3 – Endzeit (bei fester Uhrzeit)
       default: "23:00:00"
       selector:
         time:
     slot_3_end_offset:
-      name: Schedule 3 – end sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 3 – Zeitverschiebung Ende (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -366,83 +366,83 @@ blueprint:
   
   
     slot_4_enabled_entity:
-      name: Schedule 4 – enable helper
-      description: Select the input_boolean helper for this schedule's dashboard switch.
+      name: Zeitplan 4 – Aktivierungs-Helper
+      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
       selector:
         entity:
           domain: input_boolean
     slot_4_season_mode:
-      name: Schedule 4 – season
-      description: Restrict this schedule to a season, or leave it active all year.
+      name: Zeitplan 4 – Saison
+      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
       default: none
       selector:
         select:
           options:
-            - label: All year
+            - label: Ganzjährig
               value: none
-            - label: Manual date range
+            - label: Manueller Datumsbereich
               value: manual
-            - label: Monday after Totensonntag to January 6
+            - label: Montag nach Totensonntag bis 6. Januar
               value: totensonntag
     slot_4_season_start:
-      name: Schedule 4 – manual season start
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 4 – Saisonbeginn (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-01"
       selector:
         date:
     slot_4_season_end:
-      name: Schedule 4 – manual season end
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 4 – Saisonende (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-06"
       selector:
         date:
     slot_4_entities:
-      name: Schedule 4 – target entities
+      name: Zeitplan 4 – Ziel-Entitäten
       default: []
       selector:
         entity:
           multiple: true
     slot_4_days:
-      name: Schedule 4 – weekdays
+      name: Zeitplan 4 – Wochentage
       default: [mon, tue, wed, thu, fri, sat, sun]
       selector:
         select:
           multiple: true
           options:
-            - label: Monday
+            - label: Montag
               value: mon
-            - label: Tuesday
+            - label: Dienstag
               value: tue
-            - label: Wednesday
+            - label: Mittwoch
               value: wed
-            - label: Thursday
+            - label: Donnerstag
               value: thu
-            - label: Friday
+            - label: Freitag
               value: fri
-            - label: Saturday
+            - label: Samstag
               value: sat
-            - label: Sunday
+            - label: Sonntag
               value: sun
     slot_4_start_mode:
-      name: Schedule 4 – start trigger
+      name: Zeitplan 4 – Startauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_4_start_time:
-      name: Schedule 4 – start time (if fixed)
+      name: Zeitplan 4 – Startzeit (bei fester Uhrzeit)
       default: "06:00:00"
       selector:
         time:
     slot_4_start_offset:
-      name: Schedule 4 – start sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 4 – Zeitverschiebung Start (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -452,25 +452,25 @@ blueprint:
           unit_of_measurement: min
           mode: box
     slot_4_end_mode:
-      name: Schedule 4 – end trigger
+      name: Zeitplan 4 – Endauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_4_end_time:
-      name: Schedule 4 – end time (if fixed)
+      name: Zeitplan 4 – Endzeit (bei fester Uhrzeit)
       default: "23:00:00"
       selector:
         time:
     slot_4_end_offset:
-      name: Schedule 4 – end sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 4 – Zeitverschiebung Ende (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -482,83 +482,83 @@ blueprint:
   
   
     slot_5_enabled_entity:
-      name: Schedule 5 – enable helper
-      description: Select the input_boolean helper for this schedule's dashboard switch.
+      name: Zeitplan 5 – Aktivierungs-Helper
+      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
       selector:
         entity:
           domain: input_boolean
     slot_5_season_mode:
-      name: Schedule 5 – season
-      description: Restrict this schedule to a season, or leave it active all year.
+      name: Zeitplan 5 – Saison
+      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
       default: none
       selector:
         select:
           options:
-            - label: All year
+            - label: Ganzjährig
               value: none
-            - label: Manual date range
+            - label: Manueller Datumsbereich
               value: manual
-            - label: Monday after Totensonntag to January 6
+            - label: Montag nach Totensonntag bis 6. Januar
               value: totensonntag
     slot_5_season_start:
-      name: Schedule 5 – manual season start
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 5 – Saisonbeginn (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-01"
       selector:
         date:
     slot_5_season_end:
-      name: Schedule 5 – manual season end
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 5 – Saisonende (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-06"
       selector:
         date:
     slot_5_entities:
-      name: Schedule 5 – target entities
+      name: Zeitplan 5 – Ziel-Entitäten
       default: []
       selector:
         entity:
           multiple: true
     slot_5_days:
-      name: Schedule 5 – weekdays
+      name: Zeitplan 5 – Wochentage
       default: [mon, tue, wed, thu, fri, sat, sun]
       selector:
         select:
           multiple: true
           options:
-            - label: Monday
+            - label: Montag
               value: mon
-            - label: Tuesday
+            - label: Dienstag
               value: tue
-            - label: Wednesday
+            - label: Mittwoch
               value: wed
-            - label: Thursday
+            - label: Donnerstag
               value: thu
-            - label: Friday
+            - label: Freitag
               value: fri
-            - label: Saturday
+            - label: Samstag
               value: sat
-            - label: Sunday
+            - label: Sonntag
               value: sun
     slot_5_start_mode:
-      name: Schedule 5 – start trigger
+      name: Zeitplan 5 – Startauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_5_start_time:
-      name: Schedule 5 – start time (if fixed)
+      name: Zeitplan 5 – Startzeit (bei fester Uhrzeit)
       default: "06:00:00"
       selector:
         time:
     slot_5_start_offset:
-      name: Schedule 5 – start sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 5 – Zeitverschiebung Start (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -568,25 +568,25 @@ blueprint:
           unit_of_measurement: min
           mode: box
     slot_5_end_mode:
-      name: Schedule 5 – end trigger
+      name: Zeitplan 5 – Endauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_5_end_time:
-      name: Schedule 5 – end time (if fixed)
+      name: Zeitplan 5 – Endzeit (bei fester Uhrzeit)
       default: "23:00:00"
       selector:
         time:
     slot_5_end_offset:
-      name: Schedule 5 – end sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 5 – Zeitverschiebung Ende (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -598,83 +598,83 @@ blueprint:
   
   
     slot_6_enabled_entity:
-      name: Schedule 6 – enable helper
-      description: Select the input_boolean helper for this schedule's dashboard switch.
+      name: Zeitplan 6 – Aktivierungs-Helper
+      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
       selector:
         entity:
           domain: input_boolean
     slot_6_season_mode:
-      name: Schedule 6 – season
-      description: Restrict this schedule to a season, or leave it active all year.
+      name: Zeitplan 6 – Saison
+      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
       default: none
       selector:
         select:
           options:
-            - label: All year
+            - label: Ganzjährig
               value: none
-            - label: Manual date range
+            - label: Manueller Datumsbereich
               value: manual
-            - label: Monday after Totensonntag to January 6
+            - label: Montag nach Totensonntag bis 6. Januar
               value: totensonntag
     slot_6_season_start:
-      name: Schedule 6 – manual season start
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 6 – Saisonbeginn (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-01"
       selector:
         date:
     slot_6_season_end:
-      name: Schedule 6 – manual season end
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 6 – Saisonende (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-06"
       selector:
         date:
     slot_6_entities:
-      name: Schedule 6 – target entities
+      name: Zeitplan 6 – Ziel-Entitäten
       default: []
       selector:
         entity:
           multiple: true
     slot_6_days:
-      name: Schedule 6 – weekdays
+      name: Zeitplan 6 – Wochentage
       default: [mon, tue, wed, thu, fri, sat, sun]
       selector:
         select:
           multiple: true
           options:
-            - label: Monday
+            - label: Montag
               value: mon
-            - label: Tuesday
+            - label: Dienstag
               value: tue
-            - label: Wednesday
+            - label: Mittwoch
               value: wed
-            - label: Thursday
+            - label: Donnerstag
               value: thu
-            - label: Friday
+            - label: Freitag
               value: fri
-            - label: Saturday
+            - label: Samstag
               value: sat
-            - label: Sunday
+            - label: Sonntag
               value: sun
     slot_6_start_mode:
-      name: Schedule 6 – start trigger
+      name: Zeitplan 6 – Startauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_6_start_time:
-      name: Schedule 6 – start time (if fixed)
+      name: Zeitplan 6 – Startzeit (bei fester Uhrzeit)
       default: "06:00:00"
       selector:
         time:
     slot_6_start_offset:
-      name: Schedule 6 – start sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 6 – Zeitverschiebung Start (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -684,25 +684,25 @@ blueprint:
           unit_of_measurement: min
           mode: box
     slot_6_end_mode:
-      name: Schedule 6 – end trigger
+      name: Zeitplan 6 – Endauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_6_end_time:
-      name: Schedule 6 – end time (if fixed)
+      name: Zeitplan 6 – Endzeit (bei fester Uhrzeit)
       default: "23:00:00"
       selector:
         time:
     slot_6_end_offset:
-      name: Schedule 6 – end sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 6 – Zeitverschiebung Ende (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -714,83 +714,83 @@ blueprint:
   
   
     slot_7_enabled_entity:
-      name: Schedule 7 – enable helper
-      description: Select the input_boolean helper for this schedule's dashboard switch.
+      name: Zeitplan 7 – Aktivierungs-Helper
+      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
       selector:
         entity:
           domain: input_boolean
     slot_7_season_mode:
-      name: Schedule 7 – season
-      description: Restrict this schedule to a season, or leave it active all year.
+      name: Zeitplan 7 – Saison
+      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
       default: none
       selector:
         select:
           options:
-            - label: All year
+            - label: Ganzjährig
               value: none
-            - label: Manual date range
+            - label: Manueller Datumsbereich
               value: manual
-            - label: Monday after Totensonntag to January 6
+            - label: Montag nach Totensonntag bis 6. Januar
               value: totensonntag
     slot_7_season_start:
-      name: Schedule 7 – manual season start
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 7 – Saisonbeginn (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-01"
       selector:
         date:
     slot_7_season_end:
-      name: Schedule 7 – manual season end
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 7 – Saisonende (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-06"
       selector:
         date:
     slot_7_entities:
-      name: Schedule 7 – target entities
+      name: Zeitplan 7 – Ziel-Entitäten
       default: []
       selector:
         entity:
           multiple: true
     slot_7_days:
-      name: Schedule 7 – weekdays
+      name: Zeitplan 7 – Wochentage
       default: [mon, tue, wed, thu, fri, sat, sun]
       selector:
         select:
           multiple: true
           options:
-            - label: Monday
+            - label: Montag
               value: mon
-            - label: Tuesday
+            - label: Dienstag
               value: tue
-            - label: Wednesday
+            - label: Mittwoch
               value: wed
-            - label: Thursday
+            - label: Donnerstag
               value: thu
-            - label: Friday
+            - label: Freitag
               value: fri
-            - label: Saturday
+            - label: Samstag
               value: sat
-            - label: Sunday
+            - label: Sonntag
               value: sun
     slot_7_start_mode:
-      name: Schedule 7 – start trigger
+      name: Zeitplan 7 – Startauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_7_start_time:
-      name: Schedule 7 – start time (if fixed)
+      name: Zeitplan 7 – Startzeit (bei fester Uhrzeit)
       default: "06:00:00"
       selector:
         time:
     slot_7_start_offset:
-      name: Schedule 7 – start sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 7 – Zeitverschiebung Start (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -800,25 +800,25 @@ blueprint:
           unit_of_measurement: min
           mode: box
     slot_7_end_mode:
-      name: Schedule 7 – end trigger
+      name: Zeitplan 7 – Endauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_7_end_time:
-      name: Schedule 7 – end time (if fixed)
+      name: Zeitplan 7 – Endzeit (bei fester Uhrzeit)
       default: "23:00:00"
       selector:
         time:
     slot_7_end_offset:
-      name: Schedule 7 – end sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 7 – Zeitverschiebung Ende (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -830,83 +830,83 @@ blueprint:
   
   
     slot_8_enabled_entity:
-      name: Schedule 8 – enable helper
-      description: Select the input_boolean helper for this schedule's dashboard switch.
+      name: Zeitplan 8 – Aktivierungs-Helper
+      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
       selector:
         entity:
           domain: input_boolean
     slot_8_season_mode:
-      name: Schedule 8 – season
-      description: Restrict this schedule to a season, or leave it active all year.
+      name: Zeitplan 8 – Saison
+      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
       default: none
       selector:
         select:
           options:
-            - label: All year
+            - label: Ganzjährig
               value: none
-            - label: Manual date range
+            - label: Manueller Datumsbereich
               value: manual
-            - label: Monday after Totensonntag to January 6
+            - label: Montag nach Totensonntag bis 6. Januar
               value: totensonntag
     slot_8_season_start:
-      name: Schedule 8 – manual season start
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 8 – Saisonbeginn (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-01"
       selector:
         date:
     slot_8_season_end:
-      name: Schedule 8 – manual season end
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 8 – Saisonende (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-06"
       selector:
         date:
     slot_8_entities:
-      name: Schedule 8 – target entities
+      name: Zeitplan 8 – Ziel-Entitäten
       default: []
       selector:
         entity:
           multiple: true
     slot_8_days:
-      name: Schedule 8 – weekdays
+      name: Zeitplan 8 – Wochentage
       default: [mon, tue, wed, thu, fri, sat, sun]
       selector:
         select:
           multiple: true
           options:
-            - label: Monday
+            - label: Montag
               value: mon
-            - label: Tuesday
+            - label: Dienstag
               value: tue
-            - label: Wednesday
+            - label: Mittwoch
               value: wed
-            - label: Thursday
+            - label: Donnerstag
               value: thu
-            - label: Friday
+            - label: Freitag
               value: fri
-            - label: Saturday
+            - label: Samstag
               value: sat
-            - label: Sunday
+            - label: Sonntag
               value: sun
     slot_8_start_mode:
-      name: Schedule 8 – start trigger
+      name: Zeitplan 8 – Startauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_8_start_time:
-      name: Schedule 8 – start time (if fixed)
+      name: Zeitplan 8 – Startzeit (bei fester Uhrzeit)
       default: "06:00:00"
       selector:
         time:
     slot_8_start_offset:
-      name: Schedule 8 – start sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 8 – Zeitverschiebung Start (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -916,25 +916,25 @@ blueprint:
           unit_of_measurement: min
           mode: box
     slot_8_end_mode:
-      name: Schedule 8 – end trigger
+      name: Zeitplan 8 – Endauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_8_end_time:
-      name: Schedule 8 – end time (if fixed)
+      name: Zeitplan 8 – Endzeit (bei fester Uhrzeit)
       default: "23:00:00"
       selector:
         time:
     slot_8_end_offset:
-      name: Schedule 8 – end sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 8 – Zeitverschiebung Ende (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -946,83 +946,83 @@ blueprint:
   
   
     slot_9_enabled_entity:
-      name: Schedule 9 – enable helper
-      description: Select the input_boolean helper for this schedule's dashboard switch.
+      name: Zeitplan 9 – Aktivierungs-Helper
+      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
       selector:
         entity:
           domain: input_boolean
     slot_9_season_mode:
-      name: Schedule 9 – season
-      description: Restrict this schedule to a season, or leave it active all year.
+      name: Zeitplan 9 – Saison
+      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
       default: none
       selector:
         select:
           options:
-            - label: All year
+            - label: Ganzjährig
               value: none
-            - label: Manual date range
+            - label: Manueller Datumsbereich
               value: manual
-            - label: Monday after Totensonntag to January 6
+            - label: Montag nach Totensonntag bis 6. Januar
               value: totensonntag
     slot_9_season_start:
-      name: Schedule 9 – manual season start
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 9 – Saisonbeginn (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-01"
       selector:
         date:
     slot_9_season_end:
-      name: Schedule 9 – manual season end
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 9 – Saisonende (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-06"
       selector:
         date:
     slot_9_entities:
-      name: Schedule 9 – target entities
+      name: Zeitplan 9 – Ziel-Entitäten
       default: []
       selector:
         entity:
           multiple: true
     slot_9_days:
-      name: Schedule 9 – weekdays
+      name: Zeitplan 9 – Wochentage
       default: [mon, tue, wed, thu, fri, sat, sun]
       selector:
         select:
           multiple: true
           options:
-            - label: Monday
+            - label: Montag
               value: mon
-            - label: Tuesday
+            - label: Dienstag
               value: tue
-            - label: Wednesday
+            - label: Mittwoch
               value: wed
-            - label: Thursday
+            - label: Donnerstag
               value: thu
-            - label: Friday
+            - label: Freitag
               value: fri
-            - label: Saturday
+            - label: Samstag
               value: sat
-            - label: Sunday
+            - label: Sonntag
               value: sun
     slot_9_start_mode:
-      name: Schedule 9 – start trigger
+      name: Zeitplan 9 – Startauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_9_start_time:
-      name: Schedule 9 – start time (if fixed)
+      name: Zeitplan 9 – Startzeit (bei fester Uhrzeit)
       default: "06:00:00"
       selector:
         time:
     slot_9_start_offset:
-      name: Schedule 9 – start sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 9 – Zeitverschiebung Start (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -1032,25 +1032,25 @@ blueprint:
           unit_of_measurement: min
           mode: box
     slot_9_end_mode:
-      name: Schedule 9 – end trigger
+      name: Zeitplan 9 – Endauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_9_end_time:
-      name: Schedule 9 – end time (if fixed)
+      name: Zeitplan 9 – Endzeit (bei fester Uhrzeit)
       default: "23:00:00"
       selector:
         time:
     slot_9_end_offset:
-      name: Schedule 9 – end sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 9 – Zeitverschiebung Ende (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -1062,83 +1062,83 @@ blueprint:
   
   
     slot_10_enabled_entity:
-      name: Schedule 10 – enable helper
-      description: Select the input_boolean helper for this schedule's dashboard switch.
+      name: Zeitplan 10 – Aktivierungs-Helper
+      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
       selector:
         entity:
           domain: input_boolean
     slot_10_season_mode:
-      name: Schedule 10 – season
-      description: Restrict this schedule to a season, or leave it active all year.
+      name: Zeitplan 10 – Saison
+      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
       default: none
       selector:
         select:
           options:
-            - label: All year
+            - label: Ganzjährig
               value: none
-            - label: Manual date range
+            - label: Manueller Datumsbereich
               value: manual
-            - label: Monday after Totensonntag to January 6
+            - label: Montag nach Totensonntag bis 6. Januar
               value: totensonntag
     slot_10_season_start:
-      name: Schedule 10 – manual season start
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 10 – Saisonbeginn (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-01"
       selector:
         date:
     slot_10_season_end:
-      name: Schedule 10 – manual season end
-      description: Used only when season is set to Manual date range.
+      name: Zeitplan 10 – Saisonende (manuell)
+      description: Used only when season is set to Manueller Datumsbereich.
       default: "2026-01-06"
       selector:
         date:
     slot_10_entities:
-      name: Schedule 10 – target entities
+      name: Zeitplan 10 – Ziel-Entitäten
       default: []
       selector:
         entity:
           multiple: true
     slot_10_days:
-      name: Schedule 10 – weekdays
+      name: Zeitplan 10 – Wochentage
       default: [mon, tue, wed, thu, fri, sat, sun]
       selector:
         select:
           multiple: true
           options:
-            - label: Monday
+            - label: Montag
               value: mon
-            - label: Tuesday
+            - label: Dienstag
               value: tue
-            - label: Wednesday
+            - label: Mittwoch
               value: wed
-            - label: Thursday
+            - label: Donnerstag
               value: thu
-            - label: Friday
+            - label: Freitag
               value: fri
-            - label: Saturday
+            - label: Samstag
               value: sat
-            - label: Sunday
+            - label: Sonntag
               value: sun
     slot_10_start_mode:
-      name: Schedule 10 – start trigger
+      name: Zeitplan 10 – Startauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_10_start_time:
-      name: Schedule 10 – start time (if fixed)
+      name: Zeitplan 10 – Startzeit (bei fester Uhrzeit)
       default: "06:00:00"
       selector:
         time:
     slot_10_start_offset:
-      name: Schedule 10 – start sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 10 – Zeitverschiebung Start (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
@@ -1148,25 +1148,25 @@ blueprint:
           unit_of_measurement: min
           mode: box
     slot_10_end_mode:
-      name: Schedule 10 – end trigger
+      name: Zeitplan 10 – Endauslöser
       default: time
       selector:
         select:
           options:
-            - label: Fixed time
+            - label: Feste Uhrzeit
               value: time
-            - label: Sunrise
+            - label: Sonnenaufgang
               value: sunrise
-            - label: Sunset
+            - label: Sonnenuntergang
               value: sunset
     slot_10_end_time:
-      name: Schedule 10 – end time (if fixed)
+      name: Zeitplan 10 – Endzeit (bei fester Uhrzeit)
       default: "23:00:00"
       selector:
         time:
     slot_10_end_offset:
-      name: Schedule 10 – end sun offset (minutes)
-      description: Negative = before sunrise/sunset; positive = after.
+      name: Zeitplan 10 – Zeitverschiebung Ende (Minuten)
+      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
       default: 0
       selector:
         number:
