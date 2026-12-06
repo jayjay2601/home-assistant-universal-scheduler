@@ -2,6 +2,15 @@
 
 > The blueprint is an early development version. Validate it in a test automation before relying on it for important devices.
 
+## Sprache auswählen
+
+Es gibt zwei gleichwertige Sprachversionen mit denselben Funktionen:
+
+- **Deutsch:** [Universeller Zeitplaner](../blueprints/automation/home-assistant-universal-scheduler/universal_scheduler.yaml)
+- **English:** [Universal Scheduler](../blueprints/automation/home-assistant-universal-scheduler/universal_scheduler_en.yaml)
+
+Wähle beim Import die gewünschte Datei. Die technischen Entity-IDs und Helper-Namen bleiben in beiden Versionen gleich. Die Dashboard-Karten gibt es ebenfalls auf [Deutsch](../examples/universal-scheduler-dashboard-card.yaml) und [Englisch](../examples/universal-scheduler-dashboard-card-en.yaml).
+
 ## Import
 
 1. Open the raw YAML file:
