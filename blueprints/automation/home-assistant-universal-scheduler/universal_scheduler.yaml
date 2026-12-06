@@ -7,6 +7,8 @@ blueprint:
     Dashboard-Schalter (input_boolean) ermöglichen die sofortige globale und
     zeitplanspezifische Steuerung. Zusätzlich erfolgt jede Minute eine Prüfung.
   domain: automation
+  homeassistant:
+    min_version: "2024.6.0"
   author: jayjay2601
   source_url: https://github.com/jayjay2601/home-assistant-universal-scheduler
   input:
@@ -17,372 +19,384 @@ blueprint:
         entity:
           domain: input_boolean
 
-    slot_1_enabled_entity:
-      name: Zeitplan 1 – Aktivierungs-Helper
-      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
-      selector:
-        entity:
-          domain: input_boolean
-    slot_1_name:
-      name: Zeitplan 1 – eigener Name (zur Orientierung)
-      description: Trage einen eigenen Namen ein, z. B. Wohnzimmer oder Garten. Die übrigen Feldüberschriften bleiben mit Zeitplan 1 gekennzeichnet.
-      default: "Zeitplan 1"
-      selector:
-        text:
-    slot_1_season_mode:
-      name: Zeitplan 1 – Saison
-      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
-      default: none
-      selector:
-        select:
-          options:
-            - label: Ganzjährig
-              value: none
-            - label: Manueller Datumsbereich
-              value: manual
-            - label: Montag nach Totensonntag bis 6. Januar
-              value: totensonntag
-    slot_1_season_start:
-      name: Zeitplan 1 – Saisonbeginn (manuell)
-      description: Used only when season is set to Manueller Datumsbereich.
-      default: "2026-01-01"
-      selector:
-        date:
-    slot_1_season_end:
-      name: Zeitplan 1 – Saisonende (manuell)
-      description: Used only when season is set to Manueller Datumsbereich.
-      default: "2026-01-06"
-      selector:
-        date:
-    slot_1_entities:
-      name: Zeitplan 1 – Ziel-Entitäten
-      default: []
-      selector:
-        entity:
-          multiple: true
-    slot_1_days:
-      name: Zeitplan 1 – Wochentage
-      default: [mon, tue, wed, thu, fri, sat, sun]
-      selector:
-        select:
-          multiple: true
-          options:
-            - label: Montag
-              value: mon
-            - label: Dienstag
-              value: tue
-            - label: Mittwoch
-              value: wed
-            - label: Donnerstag
-              value: thu
-            - label: Freitag
-              value: fri
-            - label: Samstag
-              value: sat
-            - label: Sonntag
-              value: sun
-    slot_1_start_mode:
-      name: Zeitplan 1 – Startauslöser
-      default: time
-      selector:
-        select:
-          options:
-            - label: Feste Uhrzeit
-              value: time
-            - label: Sonnenaufgang
-              value: sunrise
-            - label: Sonnenuntergang
-              value: sunset
-    slot_1_start_time:
-      name: Zeitplan 1 – Startzeit (bei fester Uhrzeit)
-      default: "06:00:00"
-      selector:
-        time:
-    slot_1_start_offset:
-      name: Zeitplan 1 – Zeitverschiebung Start (Minuten)
-      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
-      default: 0
-      selector:
-        number:
-          min: -720
-          max: 720
-          step: 1
-          unit_of_measurement: min
-          mode: box
-    slot_1_end_mode:
-      name: Zeitplan 1 – Endauslöser
-      default: time
-      selector:
-        select:
-          options:
-            - label: Feste Uhrzeit
-              value: time
-            - label: Sonnenaufgang
-              value: sunrise
-            - label: Sonnenuntergang
-              value: sunset
-    slot_1_end_time:
-      name: Zeitplan 1 – Endzeit (bei fester Uhrzeit)
-      default: "23:00:00"
-      selector:
-        time:
-    slot_1_end_offset:
-      name: Zeitplan 1 – Zeitverschiebung Ende (Minuten)
-      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
-      default: 0
-      selector:
-        number:
-          min: -720
-          max: 720
-          step: 1
-          unit_of_measurement: min
-          mode: box
-  
-  
-    slot_2_enabled_entity:
-      name: Zeitplan 2 – Aktivierungs-Helper
-      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
-      selector:
-        entity:
-          domain: input_boolean
-    slot_2_name:
-      name: Zeitplan 2 – eigener Name (zur Orientierung)
-      description: Trage einen eigenen Namen ein, z. B. Wohnzimmer oder Garten. Die übrigen Feldüberschriften bleiben mit Zeitplan 2 gekennzeichnet.
-      default: "Zeitplan 2"
-      selector:
-        text:
-    slot_2_season_mode:
-      name: Zeitplan 2 – Saison
-      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
-      default: none
-      selector:
-        select:
-          options:
-            - label: Ganzjährig
-              value: none
-            - label: Manueller Datumsbereich
-              value: manual
-            - label: Montag nach Totensonntag bis 6. Januar
-              value: totensonntag
-    slot_2_season_start:
-      name: Zeitplan 2 – Saisonbeginn (manuell)
-      description: Used only when season is set to Manueller Datumsbereich.
-      default: "2026-01-01"
-      selector:
-        date:
-    slot_2_season_end:
-      name: Zeitplan 2 – Saisonende (manuell)
-      description: Used only when season is set to Manueller Datumsbereich.
-      default: "2026-01-06"
-      selector:
-        date:
-    slot_2_entities:
-      name: Zeitplan 2 – Ziel-Entitäten
-      default: []
-      selector:
-        entity:
-          multiple: true
-    slot_2_days:
-      name: Zeitplan 2 – Wochentage
-      default: [mon, tue, wed, thu, fri, sat, sun]
-      selector:
-        select:
-          multiple: true
-          options:
-            - label: Montag
-              value: mon
-            - label: Dienstag
-              value: tue
-            - label: Mittwoch
-              value: wed
-            - label: Donnerstag
-              value: thu
-            - label: Freitag
-              value: fri
-            - label: Samstag
-              value: sat
-            - label: Sonntag
-              value: sun
-    slot_2_start_mode:
-      name: Zeitplan 2 – Startauslöser
-      default: time
-      selector:
-        select:
-          options:
-            - label: Feste Uhrzeit
-              value: time
-            - label: Sonnenaufgang
-              value: sunrise
-            - label: Sonnenuntergang
-              value: sunset
-    slot_2_start_time:
-      name: Zeitplan 2 – Startzeit (bei fester Uhrzeit)
-      default: "06:00:00"
-      selector:
-        time:
-    slot_2_start_offset:
-      name: Zeitplan 2 – Zeitverschiebung Start (Minuten)
-      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
-      default: 0
-      selector:
-        number:
-          min: -720
-          max: 720
-          step: 1
-          unit_of_measurement: min
-          mode: box
-    slot_2_end_mode:
-      name: Zeitplan 2 – Endauslöser
-      default: time
-      selector:
-        select:
-          options:
-            - label: Feste Uhrzeit
-              value: time
-            - label: Sonnenaufgang
-              value: sunrise
-            - label: Sonnenuntergang
-              value: sunset
-    slot_2_end_time:
-      name: Zeitplan 2 – Endzeit (bei fester Uhrzeit)
-      default: "23:00:00"
-      selector:
-        time:
-    slot_2_end_offset:
-      name: Zeitplan 2 – Zeitverschiebung Ende (Minuten)
-      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
-      default: 0
-      selector:
-        number:
-          min: -720
-          max: 720
-          step: 1
-          unit_of_measurement: min
-          mode: box
-  
-  
-    slot_3_enabled_entity:
-      name: Zeitplan 3 – Aktivierungs-Helper
-      description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
-      selector:
-        entity:
-          domain: input_boolean
-    slot_3_name:
-      name: Zeitplan 3 – eigener Name (zur Orientierung)
-      description: Trage einen eigenen Namen ein, z. B. Wohnzimmer oder Garten. Die übrigen Feldüberschriften bleiben mit Zeitplan 3 gekennzeichnet.
-      default: "Zeitplan 3"
-      selector:
-        text:
-    slot_3_season_mode:
-      name: Zeitplan 3 – Saison
-      description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
-      default: none
-      selector:
-        select:
-          options:
-            - label: Ganzjährig
-              value: none
-            - label: Manueller Datumsbereich
-              value: manual
-            - label: Montag nach Totensonntag bis 6. Januar
-              value: totensonntag
-    slot_3_season_start:
-      name: Zeitplan 3 – Saisonbeginn (manuell)
-      description: Used only when season is set to Manueller Datumsbereich.
-      default: "2026-01-01"
-      selector:
-        date:
-    slot_3_season_end:
-      name: Zeitplan 3 – Saisonende (manuell)
-      description: Used only when season is set to Manueller Datumsbereich.
-      default: "2026-01-06"
-      selector:
-        date:
-    slot_3_entities:
-      name: Zeitplan 3 – Ziel-Entitäten
-      default: []
-      selector:
-        entity:
-          multiple: true
-    slot_3_days:
-      name: Zeitplan 3 – Wochentage
-      default: [mon, tue, wed, thu, fri, sat, sun]
-      selector:
-        select:
-          multiple: true
-          options:
-            - label: Montag
-              value: mon
-            - label: Dienstag
-              value: tue
-            - label: Mittwoch
-              value: wed
-            - label: Donnerstag
-              value: thu
-            - label: Freitag
-              value: fri
-            - label: Samstag
-              value: sat
-            - label: Sonntag
-              value: sun
-    slot_3_start_mode:
-      name: Zeitplan 3 – Startauslöser
-      default: time
-      selector:
-        select:
-          options:
-            - label: Feste Uhrzeit
-              value: time
-            - label: Sonnenaufgang
-              value: sunrise
-            - label: Sonnenuntergang
-              value: sunset
-    slot_3_start_time:
-      name: Zeitplan 3 – Startzeit (bei fester Uhrzeit)
-      default: "06:00:00"
-      selector:
-        time:
-    slot_3_start_offset:
-      name: Zeitplan 3 – Zeitverschiebung Start (Minuten)
-      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
-      default: 0
-      selector:
-        number:
-          min: -720
-          max: 720
-          step: 1
-          unit_of_measurement: min
-          mode: box
-    slot_3_end_mode:
-      name: Zeitplan 3 – Endauslöser
-      default: time
-      selector:
-        select:
-          options:
-            - label: Feste Uhrzeit
-              value: time
-            - label: Sonnenaufgang
-              value: sunrise
-            - label: Sonnenuntergang
-              value: sunset
-    slot_3_end_time:
-      name: Zeitplan 3 – Endzeit (bei fester Uhrzeit)
-      default: "23:00:00"
-      selector:
-        time:
-    slot_3_end_offset:
-      name: Zeitplan 3 – Zeitverschiebung Ende (Minuten)
-      description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
-      default: 0
-      selector:
-        number:
-          min: -720
-          max: 720
-          step: 1
-          unit_of_measurement: min
-          mode: box
-  
-  
+    schedule_1_section:
+      name: "Zeitplan 1"
+      icon: mdi:numeric-1-circle-outline
+      description: Einstellungen für Zeitplan 1.
+      input:
+        slot_1_name:
+          name: Zeitplan 1 – eigener Name (zur Orientierung)
+          description: Trage einen eigenen Namen ein, z. B. Wohnzimmer oder Garten. Die übrigen Feldüberschriften bleiben mit Zeitplan 1 gekennzeichnet.
+          default: "Zeitplan 1"
+          selector:
+            text:
+        slot_1_enabled_entity:
+          name: Zeitplan 1 – Aktivierungs-Helper
+          description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
+          selector:
+            entity:
+              domain: input_boolean
+        slot_1_season_mode:
+          name: Zeitplan 1 – Saison
+          description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
+          default: none
+          selector:
+            select:
+              options:
+                - label: Ganzjährig
+                  value: none
+                - label: Manueller Datumsbereich
+                  value: manual
+                - label: Montag nach Totensonntag bis 6. Januar
+                  value: totensonntag
+        slot_1_season_start:
+          name: Zeitplan 1 – Saisonbeginn (manuell)
+          description: Used only when season is set to Manueller Datumsbereich.
+          default: "2026-01-01"
+          selector:
+            date:
+        slot_1_season_end:
+          name: Zeitplan 1 – Saisonende (manuell)
+          description: Used only when season is set to Manueller Datumsbereich.
+          default: "2026-01-06"
+          selector:
+            date:
+        slot_1_entities:
+          name: Zeitplan 1 – Ziel-Entitäten
+          default: []
+          selector:
+            entity:
+              multiple: true
+        slot_1_days:
+          name: Zeitplan 1 – Wochentage
+          default: [mon, tue, wed, thu, fri, sat, sun]
+          selector:
+            select:
+              multiple: true
+              options:
+                - label: Montag
+                  value: mon
+                - label: Dienstag
+                  value: tue
+                - label: Mittwoch
+                  value: wed
+                - label: Donnerstag
+                  value: thu
+                - label: Freitag
+                  value: fri
+                - label: Samstag
+                  value: sat
+                - label: Sonntag
+                  value: sun
+        slot_1_start_mode:
+          name: Zeitplan 1 – Startauslöser
+          default: time
+          selector:
+            select:
+              options:
+                - label: Feste Uhrzeit
+                  value: time
+                - label: Sonnenaufgang
+                  value: sunrise
+                - label: Sonnenuntergang
+                  value: sunset
+        slot_1_start_time:
+          name: Zeitplan 1 – Startzeit (bei fester Uhrzeit)
+          default: "06:00:00"
+          selector:
+            time:
+        slot_1_start_offset:
+          name: Zeitplan 1 – Zeitverschiebung Start (Minuten)
+          description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
+          default: 0
+          selector:
+            number:
+              min: -720
+              max: 720
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        slot_1_end_mode:
+          name: Zeitplan 1 – Endauslöser
+          default: time
+          selector:
+            select:
+              options:
+                - label: Feste Uhrzeit
+                  value: time
+                - label: Sonnenaufgang
+                  value: sunrise
+                - label: Sonnenuntergang
+                  value: sunset
+        slot_1_end_time:
+          name: Zeitplan 1 – Endzeit (bei fester Uhrzeit)
+          default: "23:00:00"
+          selector:
+            time:
+        slot_1_end_offset:
+          name: Zeitplan 1 – Zeitverschiebung Ende (Minuten)
+          description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
+          default: 0
+          selector:
+            number:
+              min: -720
+              max: 720
+              step: 1
+              unit_of_measurement: min
+              mode: box
+
+    schedule_2_section:
+      name: "Zeitplan 2"
+      icon: mdi:numeric-2-circle-outline
+      description: Einstellungen für Zeitplan 2.
+      input:
+        slot_2_name:
+          name: Zeitplan 2 – eigener Name (zur Orientierung)
+          description: Trage einen eigenen Namen ein, z. B. Wohnzimmer oder Garten. Die übrigen Feldüberschriften bleiben mit Zeitplan 2 gekennzeichnet.
+          default: "Zeitplan 2"
+          selector:
+            text:
+        slot_2_enabled_entity:
+          name: Zeitplan 2 – Aktivierungs-Helper
+          description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
+          selector:
+            entity:
+              domain: input_boolean
+        slot_2_season_mode:
+          name: Zeitplan 2 – Saison
+          description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
+          default: none
+          selector:
+            select:
+              options:
+                - label: Ganzjährig
+                  value: none
+                - label: Manueller Datumsbereich
+                  value: manual
+                - label: Montag nach Totensonntag bis 6. Januar
+                  value: totensonntag
+        slot_2_season_start:
+          name: Zeitplan 2 – Saisonbeginn (manuell)
+          description: Used only when season is set to Manueller Datumsbereich.
+          default: "2026-01-01"
+          selector:
+            date:
+        slot_2_season_end:
+          name: Zeitplan 2 – Saisonende (manuell)
+          description: Used only when season is set to Manueller Datumsbereich.
+          default: "2026-01-06"
+          selector:
+            date:
+        slot_2_entities:
+          name: Zeitplan 2 – Ziel-Entitäten
+          default: []
+          selector:
+            entity:
+              multiple: true
+        slot_2_days:
+          name: Zeitplan 2 – Wochentage
+          default: [mon, tue, wed, thu, fri, sat, sun]
+          selector:
+            select:
+              multiple: true
+              options:
+                - label: Montag
+                  value: mon
+                - label: Dienstag
+                  value: tue
+                - label: Mittwoch
+                  value: wed
+                - label: Donnerstag
+                  value: thu
+                - label: Freitag
+                  value: fri
+                - label: Samstag
+                  value: sat
+                - label: Sonntag
+                  value: sun
+        slot_2_start_mode:
+          name: Zeitplan 2 – Startauslöser
+          default: time
+          selector:
+            select:
+              options:
+                - label: Feste Uhrzeit
+                  value: time
+                - label: Sonnenaufgang
+                  value: sunrise
+                - label: Sonnenuntergang
+                  value: sunset
+        slot_2_start_time:
+          name: Zeitplan 2 – Startzeit (bei fester Uhrzeit)
+          default: "06:00:00"
+          selector:
+            time:
+        slot_2_start_offset:
+          name: Zeitplan 2 – Zeitverschiebung Start (Minuten)
+          description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
+          default: 0
+          selector:
+            number:
+              min: -720
+              max: 720
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        slot_2_end_mode:
+          name: Zeitplan 2 – Endauslöser
+          default: time
+          selector:
+            select:
+              options:
+                - label: Feste Uhrzeit
+                  value: time
+                - label: Sonnenaufgang
+                  value: sunrise
+                - label: Sonnenuntergang
+                  value: sunset
+        slot_2_end_time:
+          name: Zeitplan 2 – Endzeit (bei fester Uhrzeit)
+          default: "23:00:00"
+          selector:
+            time:
+        slot_2_end_offset:
+          name: Zeitplan 2 – Zeitverschiebung Ende (Minuten)
+          description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
+          default: 0
+          selector:
+            number:
+              min: -720
+              max: 720
+              step: 1
+              unit_of_measurement: min
+              mode: box
+
+    schedule_3_section:
+      name: "Zeitplan 3"
+      icon: mdi:numeric-3-circle-outline
+      description: Einstellungen für Zeitplan 3.
+      input:
+        slot_3_name:
+          name: Zeitplan 3 – eigener Name (zur Orientierung)
+          description: Trage einen eigenen Namen ein, z. B. Wohnzimmer oder Garten. Die übrigen Feldüberschriften bleiben mit Zeitplan 3 gekennzeichnet.
+          default: "Zeitplan 3"
+          selector:
+            text:
+        slot_3_enabled_entity:
+          name: Zeitplan 3 – Aktivierungs-Helper
+          description: Wähle den input_boolean-Helper für den Dashboard-Schalter dieses Zeitplans.
+          selector:
+            entity:
+              domain: input_boolean
+        slot_3_season_mode:
+          name: Zeitplan 3 – Saison
+          description: Begrenze diesen Zeitplan auf eine Saison oder lasse ihn ganzjährig aktiv.
+          default: none
+          selector:
+            select:
+              options:
+                - label: Ganzjährig
+                  value: none
+                - label: Manueller Datumsbereich
+                  value: manual
+                - label: Montag nach Totensonntag bis 6. Januar
+                  value: totensonntag
+        slot_3_season_start:
+          name: Zeitplan 3 – Saisonbeginn (manuell)
+          description: Used only when season is set to Manueller Datumsbereich.
+          default: "2026-01-01"
+          selector:
+            date:
+        slot_3_season_end:
+          name: Zeitplan 3 – Saisonende (manuell)
+          description: Used only when season is set to Manueller Datumsbereich.
+          default: "2026-01-06"
+          selector:
+            date:
+        slot_3_entities:
+          name: Zeitplan 3 – Ziel-Entitäten
+          default: []
+          selector:
+            entity:
+              multiple: true
+        slot_3_days:
+          name: Zeitplan 3 – Wochentage
+          default: [mon, tue, wed, thu, fri, sat, sun]
+          selector:
+            select:
+              multiple: true
+              options:
+                - label: Montag
+                  value: mon
+                - label: Dienstag
+                  value: tue
+                - label: Mittwoch
+                  value: wed
+                - label: Donnerstag
+                  value: thu
+                - label: Freitag
+                  value: fri
+                - label: Samstag
+                  value: sat
+                - label: Sonntag
+                  value: sun
+        slot_3_start_mode:
+          name: Zeitplan 3 – Startauslöser
+          default: time
+          selector:
+            select:
+              options:
+                - label: Feste Uhrzeit
+                  value: time
+                - label: Sonnenaufgang
+                  value: sunrise
+                - label: Sonnenuntergang
+                  value: sunset
+        slot_3_start_time:
+          name: Zeitplan 3 – Startzeit (bei fester Uhrzeit)
+          default: "06:00:00"
+          selector:
+            time:
+        slot_3_start_offset:
+          name: Zeitplan 3 – Zeitverschiebung Start (Minuten)
+          description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
+          default: 0
+          selector:
+            number:
+              min: -720
+              max: 720
+              step: 1
+              unit_of_measurement: min
+              mode: box
+        slot_3_end_mode:
+          name: Zeitplan 3 – Endauslöser
+          default: time
+          selector:
+            select:
+              options:
+                - label: Feste Uhrzeit
+                  value: time
+                - label: Sonnenaufgang
+                  value: sunrise
+                - label: Sonnenuntergang
+                  value: sunset
+        slot_3_end_time:
+          name: Zeitplan 3 – Endzeit (bei fester Uhrzeit)
+          default: "23:00:00"
+          selector:
+            time:
+        slot_3_end_offset:
+          name: Zeitplan 3 – Zeitverschiebung Ende (Minuten)
+          description: Negativer Wert = vor Sonnenaufgang/-untergang; positiver Wert = danach.
+          default: 0
+          selector:
+            number:
+              min: -720
+              max: 720
+              step: 1
+              unit_of_measurement: min
+              mode: box
+
 mode: single
 max_exceeded: silent
 
