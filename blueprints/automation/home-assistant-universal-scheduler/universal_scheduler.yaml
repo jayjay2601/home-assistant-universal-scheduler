@@ -9,18 +9,19 @@ blueprint:
   author: jayjay2601
   source_url: https://github.com/jayjay2601/home-assistant-universal-scheduler
   input:
-    global_enabled:
-      name: Scheduler enabled
-      description: Master switch for all ten schedules.
-      default: true
+    global_enabled_entity:
+      name: Master enable helper
+      description: Select the input_boolean helper used as the global scheduler switch.
       selector:
-        boolean:
+        entity:
+          domain: input_boolean
 
-    slot_1_enabled:
-      name: Schedule 1 – enabled
-      default: false
+    slot_1_enabled_entity:
+      name: Schedule 1 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
       selector:
-        boolean:
+        entity:
+          domain: input_boolean
     slot_1_entities:
       name: Schedule 1 – target entities
       default: []
@@ -106,11 +107,12 @@ blueprint:
           mode: box
   
   
-    slot_2_enabled:
-      name: Schedule 2 – enabled
-      default: false
+    slot_2_enabled_entity:
+      name: Schedule 2 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
       selector:
-        boolean:
+        entity:
+          domain: input_boolean
     slot_2_entities:
       name: Schedule 2 – target entities
       default: []
@@ -196,11 +198,12 @@ blueprint:
           mode: box
   
   
-    slot_3_enabled:
-      name: Schedule 3 – enabled
-      default: false
+    slot_3_enabled_entity:
+      name: Schedule 3 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
       selector:
-        boolean:
+        entity:
+          domain: input_boolean
     slot_3_entities:
       name: Schedule 3 – target entities
       default: []
@@ -286,11 +289,12 @@ blueprint:
           mode: box
   
   
-    slot_4_enabled:
-      name: Schedule 4 – enabled
-      default: false
+    slot_4_enabled_entity:
+      name: Schedule 4 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
       selector:
-        boolean:
+        entity:
+          domain: input_boolean
     slot_4_entities:
       name: Schedule 4 – target entities
       default: []
@@ -376,11 +380,12 @@ blueprint:
           mode: box
   
   
-    slot_5_enabled:
-      name: Schedule 5 – enabled
-      default: false
+    slot_5_enabled_entity:
+      name: Schedule 5 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
       selector:
-        boolean:
+        entity:
+          domain: input_boolean
     slot_5_entities:
       name: Schedule 5 – target entities
       default: []
@@ -466,11 +471,12 @@ blueprint:
           mode: box
   
   
-    slot_6_enabled:
-      name: Schedule 6 – enabled
-      default: false
+    slot_6_enabled_entity:
+      name: Schedule 6 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
       selector:
-        boolean:
+        entity:
+          domain: input_boolean
     slot_6_entities:
       name: Schedule 6 – target entities
       default: []
@@ -556,11 +562,12 @@ blueprint:
           mode: box
   
   
-    slot_7_enabled:
-      name: Schedule 7 – enabled
-      default: false
+    slot_7_enabled_entity:
+      name: Schedule 7 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
       selector:
-        boolean:
+        entity:
+          domain: input_boolean
     slot_7_entities:
       name: Schedule 7 – target entities
       default: []
@@ -646,11 +653,12 @@ blueprint:
           mode: box
   
   
-    slot_8_enabled:
-      name: Schedule 8 – enabled
-      default: false
+    slot_8_enabled_entity:
+      name: Schedule 8 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
       selector:
-        boolean:
+        entity:
+          domain: input_boolean
     slot_8_entities:
       name: Schedule 8 – target entities
       default: []
@@ -736,11 +744,12 @@ blueprint:
           mode: box
   
   
-    slot_9_enabled:
-      name: Schedule 9 – enabled
-      default: false
+    slot_9_enabled_entity:
+      name: Schedule 9 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
       selector:
-        boolean:
+        entity:
+          domain: input_boolean
     slot_9_entities:
       name: Schedule 9 – target entities
       default: []
@@ -826,11 +835,12 @@ blueprint:
           mode: box
   
   
-    slot_10_enabled:
-      name: Schedule 10 – enabled
-      default: false
+    slot_10_enabled_entity:
+      name: Schedule 10 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
       selector:
-        boolean:
+        entity:
+          domain: input_boolean
     slot_10_entities:
       name: Schedule 10 – target entities
       default: []
@@ -923,11 +933,45 @@ trigger:
     minutes: "/1"
   - platform: homeassistant
     event: start
+  - platform: state
+    entity_id: !input global_enabled_entity
+  - platform: state
+    entity_id: !input slot_1_enabled_entity
+  - platform: state
+    entity_id: !input slot_2_enabled_entity
+  - platform: state
+    entity_id: !input slot_3_enabled_entity
+  - platform: state
+    entity_id: !input slot_4_enabled_entity
+  - platform: state
+    entity_id: !input slot_5_enabled_entity
+  - platform: state
+    entity_id: !input slot_6_enabled_entity
+  - platform: state
+    entity_id: !input slot_7_enabled_entity
+  - platform: state
+    entity_id: !input slot_8_enabled_entity
+  - platform: state
+    entity_id: !input slot_9_enabled_entity
+  - platform: state
+    entity_id: !input slot_10_enabled_entity
 
 variables:
-  global_enabled: !input global_enabled
+  global_enabled_entity: !input global_enabled_entity
+  global_enabled: "{{ is_state(global_enabled_entity, 'on') }}"
+  slot_1_enabled_entity: !input slot_1_enabled_entity
+  slot_2_enabled_entity: !input slot_2_enabled_entity
+  slot_3_enabled_entity: !input slot_3_enabled_entity
+  slot_4_enabled_entity: !input slot_4_enabled_entity
+  slot_5_enabled_entity: !input slot_5_enabled_entity
+  slot_6_enabled_entity: !input slot_6_enabled_entity
+  slot_7_enabled_entity: !input slot_7_enabled_entity
+  slot_8_enabled_entity: !input slot_8_enabled_entity
+  slot_9_enabled_entity: !input slot_9_enabled_entity
+  slot_10_enabled_entity: !input slot_10_enabled_entity
   schedules:
-    - enabled: !input slot_1_enabled
+  schedules:
+    - enabled: "{{ is_state(slot_1_enabled_entity, 'on') }}"
       entities: !input slot_1_entities
       days: !input slot_1_days
       start_mode: !input slot_1_start_mode
@@ -936,7 +980,7 @@ variables:
       end_mode: !input slot_1_end_mode
       end_time: !input slot_1_end_time
       end_offset: !input slot_1_end_offset
-    - enabled: !input slot_2_enabled
+    - enabled: "{{ is_state(slot_2_enabled_entity, 'on') }}"
       entities: !input slot_2_entities
       days: !input slot_2_days
       start_mode: !input slot_2_start_mode
@@ -945,7 +989,7 @@ variables:
       end_mode: !input slot_2_end_mode
       end_time: !input slot_2_end_time
       end_offset: !input slot_2_end_offset
-    - enabled: !input slot_3_enabled
+    - enabled: "{{ is_state(slot_3_enabled_entity, 'on') }}"
       entities: !input slot_3_entities
       days: !input slot_3_days
       start_mode: !input slot_3_start_mode
@@ -954,7 +998,7 @@ variables:
       end_mode: !input slot_3_end_mode
       end_time: !input slot_3_end_time
       end_offset: !input slot_3_end_offset
-    - enabled: !input slot_4_enabled
+    - enabled: "{{ is_state(slot_4_enabled_entity, 'on') }}"
       entities: !input slot_4_entities
       days: !input slot_4_days
       start_mode: !input slot_4_start_mode
@@ -963,7 +1007,7 @@ variables:
       end_mode: !input slot_4_end_mode
       end_time: !input slot_4_end_time
       end_offset: !input slot_4_end_offset
-    - enabled: !input slot_5_enabled
+    - enabled: "{{ is_state(slot_5_enabled_entity, 'on') }}"
       entities: !input slot_5_entities
       days: !input slot_5_days
       start_mode: !input slot_5_start_mode
@@ -972,7 +1016,7 @@ variables:
       end_mode: !input slot_5_end_mode
       end_time: !input slot_5_end_time
       end_offset: !input slot_5_end_offset
-    - enabled: !input slot_6_enabled
+    - enabled: "{{ is_state(slot_6_enabled_entity, 'on') }}"
       entities: !input slot_6_entities
       days: !input slot_6_days
       start_mode: !input slot_6_start_mode
@@ -981,7 +1025,7 @@ variables:
       end_mode: !input slot_6_end_mode
       end_time: !input slot_6_end_time
       end_offset: !input slot_6_end_offset
-    - enabled: !input slot_7_enabled
+    - enabled: "{{ is_state(slot_7_enabled_entity, 'on') }}"
       entities: !input slot_7_entities
       days: !input slot_7_days
       start_mode: !input slot_7_start_mode
@@ -990,7 +1034,7 @@ variables:
       end_mode: !input slot_7_end_mode
       end_time: !input slot_7_end_time
       end_offset: !input slot_7_end_offset
-    - enabled: !input slot_8_enabled
+    - enabled: "{{ is_state(slot_8_enabled_entity, 'on') }}"
       entities: !input slot_8_entities
       days: !input slot_8_days
       start_mode: !input slot_8_start_mode
@@ -999,7 +1043,7 @@ variables:
       end_mode: !input slot_8_end_mode
       end_time: !input slot_8_end_time
       end_offset: !input slot_8_end_offset
-    - enabled: !input slot_9_enabled
+    - enabled: "{{ is_state(slot_9_enabled_entity, 'on') }}"
       entities: !input slot_9_entities
       days: !input slot_9_days
       start_mode: !input slot_9_start_mode
@@ -1008,7 +1052,7 @@ variables:
       end_mode: !input slot_9_end_mode
       end_time: !input slot_9_end_time
       end_offset: !input slot_9_end_offset
-    - enabled: !input slot_10_enabled
+    - enabled: "{{ is_state(slot_10_enabled_entity, 'on') }}"
       entities: !input slot_10_entities
       days: !input slot_10_days
       start_mode: !input slot_10_start_mode
@@ -1019,7 +1063,7 @@ variables:
       end_offset: !input slot_10_end_offset
   managed_entities: >-
     {% set ns = namespace(items=[]) %}
-    {% for s in schedules if s.enabled %}
+    {% for s in schedules if s.enabled | bool %}
       {% for e in s.entities %}
         {% if e not in ns.items %}{% set ns.items = ns.items + [e] %}{% endif %}
       {% endfor %}
@@ -1043,7 +1087,7 @@ variables:
     {% else %}
       {% set sunset_today = none %}
     {% endif %}
-    {% for s in schedules if s.enabled and s.entities | length > 0 %}
+    {% for s in schedules if s.enabled | bool and s.entities | length > 0 %}
       {% for day_delta in [0, -1] %}
         {% set start_date = today + timedelta(days=day_delta) %}
         {% set weekday = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][start_date.weekday()] %}
@@ -1087,7 +1131,7 @@ variables:
     {% endfor %}
     {{ ns.items }}
   entities_to_turn_off: >-
-    {% set desired = desired_entities if global_enabled else [] %}
+    {% set desired = desired_entities if global_enabled | bool else [] %}
     {{ managed_entities | reject('in', desired) | list }}
 
 condition: []
@@ -1096,7 +1140,7 @@ action:
   - choose:
       - conditions:
           - condition: template
-            value_template: "{{ global_enabled }}"
+            value_template: "{{ global_enabled | bool }}"
           - condition: template
             value_template: "{{ desired_entities | count > 0 }}"
         sequence:
