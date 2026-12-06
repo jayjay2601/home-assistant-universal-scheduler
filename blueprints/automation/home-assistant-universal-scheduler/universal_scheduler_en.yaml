@@ -1,0 +1,1455 @@
+blueprint:
+  name: Universal Scheduler (10 schedules)
+  description: >-
+    Controls up to ten independent entity schedules using fixed times or
+    sunrise/sunset with offsets. Supports weekday selection and overnight
+    intervals. Entities remain on while any enabled schedule currently
+    requests them. Dashboard input_boolean helpers provide live global and
+    per-schedule controls; also evaluated every minute as a backup.
+  domain: automation
+  author: jayjay2601
+  source_url: https://github.com/jayjay2601/home-assistant-universal-scheduler
+  input:
+    global_enabled_entity:
+      name: Master enable helper
+      description: Select the input_boolean helper used as the global scheduler switch.
+      selector:
+        entity:
+          domain: input_boolean
+
+    slot_1_enabled_entity:
+      name: Schedule 1 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
+      selector:
+        entity:
+          domain: input_boolean
+    slot_1_season_mode:
+      name: Schedule 1 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_1_season_start:
+      name: Schedule 1 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_1_season_end:
+      name: Schedule 1 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
+    slot_1_entities:
+      name: Schedule 1 – target entities
+      default: []
+      selector:
+        entity:
+          multiple: true
+    slot_1_days:
+      name: Schedule 1 – weekdays
+      default: [mon, tue, wed, thu, fri, sat, sun]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+    slot_1_start_mode:
+      name: Schedule 1 – start trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_1_start_time:
+      name: Schedule 1 – start time (if fixed)
+      default: "06:00:00"
+      selector:
+        time:
+    slot_1_start_offset:
+      name: Schedule 1 – start sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+    slot_1_end_mode:
+      name: Schedule 1 – end trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_1_end_time:
+      name: Schedule 1 – end time (if fixed)
+      default: "23:00:00"
+      selector:
+        time:
+    slot_1_end_offset:
+      name: Schedule 1 – end sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+  
+  
+    slot_2_enabled_entity:
+      name: Schedule 2 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
+      selector:
+        entity:
+          domain: input_boolean
+    slot_2_season_mode:
+      name: Schedule 2 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_2_season_start:
+      name: Schedule 2 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_2_season_end:
+      name: Schedule 2 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
+    slot_2_entities:
+      name: Schedule 2 – target entities
+      default: []
+      selector:
+        entity:
+          multiple: true
+    slot_2_days:
+      name: Schedule 2 – weekdays
+      default: [mon, tue, wed, thu, fri, sat, sun]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+    slot_2_start_mode:
+      name: Schedule 2 – start trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_2_start_time:
+      name: Schedule 2 – start time (if fixed)
+      default: "06:00:00"
+      selector:
+        time:
+    slot_2_start_offset:
+      name: Schedule 2 – start sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+    slot_2_end_mode:
+      name: Schedule 2 – end trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_2_end_time:
+      name: Schedule 2 – end time (if fixed)
+      default: "23:00:00"
+      selector:
+        time:
+    slot_2_end_offset:
+      name: Schedule 2 – end sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+  
+  
+    slot_3_enabled_entity:
+      name: Schedule 3 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
+      selector:
+        entity:
+          domain: input_boolean
+    slot_3_season_mode:
+      name: Schedule 3 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_3_season_start:
+      name: Schedule 3 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_3_season_end:
+      name: Schedule 3 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
+    slot_3_entities:
+      name: Schedule 3 – target entities
+      default: []
+      selector:
+        entity:
+          multiple: true
+    slot_3_days:
+      name: Schedule 3 – weekdays
+      default: [mon, tue, wed, thu, fri, sat, sun]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+    slot_3_start_mode:
+      name: Schedule 3 – start trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_3_start_time:
+      name: Schedule 3 – start time (if fixed)
+      default: "06:00:00"
+      selector:
+        time:
+    slot_3_start_offset:
+      name: Schedule 3 – start sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+    slot_3_end_mode:
+      name: Schedule 3 – end trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_3_end_time:
+      name: Schedule 3 – end time (if fixed)
+      default: "23:00:00"
+      selector:
+        time:
+    slot_3_end_offset:
+      name: Schedule 3 – end sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+  
+  
+    slot_4_enabled_entity:
+      name: Schedule 4 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
+      selector:
+        entity:
+          domain: input_boolean
+    slot_4_season_mode:
+      name: Schedule 4 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_4_season_start:
+      name: Schedule 4 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_4_season_end:
+      name: Schedule 4 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
+    slot_4_entities:
+      name: Schedule 4 – target entities
+      default: []
+      selector:
+        entity:
+          multiple: true
+    slot_4_days:
+      name: Schedule 4 – weekdays
+      default: [mon, tue, wed, thu, fri, sat, sun]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+    slot_4_start_mode:
+      name: Schedule 4 – start trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_4_start_time:
+      name: Schedule 4 – start time (if fixed)
+      default: "06:00:00"
+      selector:
+        time:
+    slot_4_start_offset:
+      name: Schedule 4 – start sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+    slot_4_end_mode:
+      name: Schedule 4 – end trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_4_end_time:
+      name: Schedule 4 – end time (if fixed)
+      default: "23:00:00"
+      selector:
+        time:
+    slot_4_end_offset:
+      name: Schedule 4 – end sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+  
+  
+    slot_5_enabled_entity:
+      name: Schedule 5 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
+      selector:
+        entity:
+          domain: input_boolean
+    slot_5_season_mode:
+      name: Schedule 5 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_5_season_start:
+      name: Schedule 5 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_5_season_end:
+      name: Schedule 5 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
+    slot_5_entities:
+      name: Schedule 5 – target entities
+      default: []
+      selector:
+        entity:
+          multiple: true
+    slot_5_days:
+      name: Schedule 5 – weekdays
+      default: [mon, tue, wed, thu, fri, sat, sun]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+    slot_5_start_mode:
+      name: Schedule 5 – start trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_5_start_time:
+      name: Schedule 5 – start time (if fixed)
+      default: "06:00:00"
+      selector:
+        time:
+    slot_5_start_offset:
+      name: Schedule 5 – start sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+    slot_5_end_mode:
+      name: Schedule 5 – end trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_5_end_time:
+      name: Schedule 5 – end time (if fixed)
+      default: "23:00:00"
+      selector:
+        time:
+    slot_5_end_offset:
+      name: Schedule 5 – end sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+  
+  
+    slot_6_enabled_entity:
+      name: Schedule 6 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
+      selector:
+        entity:
+          domain: input_boolean
+    slot_6_season_mode:
+      name: Schedule 6 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_6_season_start:
+      name: Schedule 6 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_6_season_end:
+      name: Schedule 6 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
+    slot_6_entities:
+      name: Schedule 6 – target entities
+      default: []
+      selector:
+        entity:
+          multiple: true
+    slot_6_days:
+      name: Schedule 6 – weekdays
+      default: [mon, tue, wed, thu, fri, sat, sun]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+    slot_6_start_mode:
+      name: Schedule 6 – start trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_6_start_time:
+      name: Schedule 6 – start time (if fixed)
+      default: "06:00:00"
+      selector:
+        time:
+    slot_6_start_offset:
+      name: Schedule 6 – start sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+    slot_6_end_mode:
+      name: Schedule 6 – end trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_6_end_time:
+      name: Schedule 6 – end time (if fixed)
+      default: "23:00:00"
+      selector:
+        time:
+    slot_6_end_offset:
+      name: Schedule 6 – end sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+  
+  
+    slot_7_enabled_entity:
+      name: Schedule 7 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
+      selector:
+        entity:
+          domain: input_boolean
+    slot_7_season_mode:
+      name: Schedule 7 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_7_season_start:
+      name: Schedule 7 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_7_season_end:
+      name: Schedule 7 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
+    slot_7_entities:
+      name: Schedule 7 – target entities
+      default: []
+      selector:
+        entity:
+          multiple: true
+    slot_7_days:
+      name: Schedule 7 – weekdays
+      default: [mon, tue, wed, thu, fri, sat, sun]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+    slot_7_start_mode:
+      name: Schedule 7 – start trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_7_start_time:
+      name: Schedule 7 – start time (if fixed)
+      default: "06:00:00"
+      selector:
+        time:
+    slot_7_start_offset:
+      name: Schedule 7 – start sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+    slot_7_end_mode:
+      name: Schedule 7 – end trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_7_end_time:
+      name: Schedule 7 – end time (if fixed)
+      default: "23:00:00"
+      selector:
+        time:
+    slot_7_end_offset:
+      name: Schedule 7 – end sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+  
+  
+    slot_8_enabled_entity:
+      name: Schedule 8 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
+      selector:
+        entity:
+          domain: input_boolean
+    slot_8_season_mode:
+      name: Schedule 8 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_8_season_start:
+      name: Schedule 8 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_8_season_end:
+      name: Schedule 8 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
+    slot_8_entities:
+      name: Schedule 8 – target entities
+      default: []
+      selector:
+        entity:
+          multiple: true
+    slot_8_days:
+      name: Schedule 8 – weekdays
+      default: [mon, tue, wed, thu, fri, sat, sun]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+    slot_8_start_mode:
+      name: Schedule 8 – start trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_8_start_time:
+      name: Schedule 8 – start time (if fixed)
+      default: "06:00:00"
+      selector:
+        time:
+    slot_8_start_offset:
+      name: Schedule 8 – start sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+    slot_8_end_mode:
+      name: Schedule 8 – end trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_8_end_time:
+      name: Schedule 8 – end time (if fixed)
+      default: "23:00:00"
+      selector:
+        time:
+    slot_8_end_offset:
+      name: Schedule 8 – end sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+  
+  
+    slot_9_enabled_entity:
+      name: Schedule 9 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
+      selector:
+        entity:
+          domain: input_boolean
+    slot_9_season_mode:
+      name: Schedule 9 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_9_season_start:
+      name: Schedule 9 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_9_season_end:
+      name: Schedule 9 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
+    slot_9_entities:
+      name: Schedule 9 – target entities
+      default: []
+      selector:
+        entity:
+          multiple: true
+    slot_9_days:
+      name: Schedule 9 – weekdays
+      default: [mon, tue, wed, thu, fri, sat, sun]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+    slot_9_start_mode:
+      name: Schedule 9 – start trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_9_start_time:
+      name: Schedule 9 – start time (if fixed)
+      default: "06:00:00"
+      selector:
+        time:
+    slot_9_start_offset:
+      name: Schedule 9 – start sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+    slot_9_end_mode:
+      name: Schedule 9 – end trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_9_end_time:
+      name: Schedule 9 – end time (if fixed)
+      default: "23:00:00"
+      selector:
+        time:
+    slot_9_end_offset:
+      name: Schedule 9 – end sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+  
+  
+    slot_10_enabled_entity:
+      name: Schedule 10 – enable helper
+      description: Select the input_boolean helper for this schedule's dashboard switch.
+      selector:
+        entity:
+          domain: input_boolean
+    slot_10_season_mode:
+      name: Schedule 10 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_10_season_start:
+      name: Schedule 10 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_10_season_end:
+      name: Schedule 10 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
+    slot_10_entities:
+      name: Schedule 10 – target entities
+      default: []
+      selector:
+        entity:
+          multiple: true
+    slot_10_days:
+      name: Schedule 10 – weekdays
+      default: [mon, tue, wed, thu, fri, sat, sun]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Monday
+              value: mon
+            - label: Tuesday
+              value: tue
+            - label: Wednesday
+              value: wed
+            - label: Thursday
+              value: thu
+            - label: Friday
+              value: fri
+            - label: Saturday
+              value: sat
+            - label: Sunday
+              value: sun
+    slot_10_start_mode:
+      name: Schedule 10 – start trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_10_start_time:
+      name: Schedule 10 – start time (if fixed)
+      default: "06:00:00"
+      selector:
+        time:
+    slot_10_start_offset:
+      name: Schedule 10 – start sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+    slot_10_end_mode:
+      name: Schedule 10 – end trigger
+      default: time
+      selector:
+        select:
+          options:
+            - label: Fixed time
+              value: time
+            - label: Sunrise
+              value: sunrise
+            - label: Sunset
+              value: sunset
+    slot_10_end_time:
+      name: Schedule 10 – end time (if fixed)
+      default: "23:00:00"
+      selector:
+        time:
+    slot_10_end_offset:
+      name: Schedule 10 – end sun offset (minutes)
+      description: Negative = before sunrise/sunset; positive = after.
+      default: 0
+      selector:
+        number:
+          min: -720
+          max: 720
+          step: 1
+          unit_of_measurement: min
+          mode: box
+  
+mode: single
+max_exceeded: silent
+
+trigger:
+  - platform: time_pattern
+    minutes: "/1"
+  - platform: homeassistant
+    event: start
+  - platform: state
+    entity_id: !input global_enabled_entity
+  - platform: state
+    entity_id: !input slot_1_enabled_entity
+  - platform: state
+    entity_id: !input slot_2_enabled_entity
+  - platform: state
+    entity_id: !input slot_3_enabled_entity
+  - platform: state
+    entity_id: !input slot_4_enabled_entity
+  - platform: state
+    entity_id: !input slot_5_enabled_entity
+  - platform: state
+    entity_id: !input slot_6_enabled_entity
+  - platform: state
+    entity_id: !input slot_7_enabled_entity
+  - platform: state
+    entity_id: !input slot_8_enabled_entity
+  - platform: state
+    entity_id: !input slot_9_enabled_entity
+  - platform: state
+    entity_id: !input slot_10_enabled_entity
+
+variables:
+  global_enabled_entity: !input global_enabled_entity
+  global_enabled: "{{ is_state(global_enabled_entity, 'on') }}"
+  slot_1_enabled_entity: !input slot_1_enabled_entity
+  slot_2_enabled_entity: !input slot_2_enabled_entity
+  slot_3_enabled_entity: !input slot_3_enabled_entity
+  slot_4_enabled_entity: !input slot_4_enabled_entity
+  slot_5_enabled_entity: !input slot_5_enabled_entity
+  slot_6_enabled_entity: !input slot_6_enabled_entity
+  slot_7_enabled_entity: !input slot_7_enabled_entity
+  slot_8_enabled_entity: !input slot_8_enabled_entity
+  slot_9_enabled_entity: !input slot_9_enabled_entity
+  slot_10_enabled_entity: !input slot_10_enabled_entity
+  schedules:
+    - enabled: "{{ is_state(slot_1_enabled_entity, 'on') }}"
+      season_mode: !input slot_1_season_mode
+      season_start: !input slot_1_season_start
+      season_end: !input slot_1_season_end
+      entities: !input slot_1_entities
+      days: !input slot_1_days
+      start_mode: !input slot_1_start_mode
+      start_time: !input slot_1_start_time
+      start_offset: !input slot_1_start_offset
+      end_mode: !input slot_1_end_mode
+      end_time: !input slot_1_end_time
+      end_offset: !input slot_1_end_offset
+    - enabled: "{{ is_state(slot_2_enabled_entity, 'on') }}"
+      season_mode: !input slot_2_season_mode
+      season_start: !input slot_2_season_start
+      season_end: !input slot_2_season_end
+      entities: !input slot_2_entities
+      days: !input slot_2_days
+      start_mode: !input slot_2_start_mode
+      start_time: !input slot_2_start_time
+      start_offset: !input slot_2_start_offset
+      end_mode: !input slot_2_end_mode
+      end_time: !input slot_2_end_time
+      end_offset: !input slot_2_end_offset
+    - enabled: "{{ is_state(slot_3_enabled_entity, 'on') }}"
+      season_mode: !input slot_3_season_mode
+      season_start: !input slot_3_season_start
+      season_end: !input slot_3_season_end
+      entities: !input slot_3_entities
+      days: !input slot_3_days
+      start_mode: !input slot_3_start_mode
+      start_time: !input slot_3_start_time
+      start_offset: !input slot_3_start_offset
+      end_mode: !input slot_3_end_mode
+      end_time: !input slot_3_end_time
+      end_offset: !input slot_3_end_offset
+    - enabled: "{{ is_state(slot_4_enabled_entity, 'on') }}"
+      season_mode: !input slot_4_season_mode
+      season_start: !input slot_4_season_start
+      season_end: !input slot_4_season_end
+      entities: !input slot_4_entities
+      days: !input slot_4_days
+      start_mode: !input slot_4_start_mode
+      start_time: !input slot_4_start_time
+      start_offset: !input slot_4_start_offset
+      end_mode: !input slot_4_end_mode
+      end_time: !input slot_4_end_time
+      end_offset: !input slot_4_end_offset
+    - enabled: "{{ is_state(slot_5_enabled_entity, 'on') }}"
+      season_mode: !input slot_5_season_mode
+      season_start: !input slot_5_season_start
+      season_end: !input slot_5_season_end
+      entities: !input slot_5_entities
+      days: !input slot_5_days
+      start_mode: !input slot_5_start_mode
+      start_time: !input slot_5_start_time
+      start_offset: !input slot_5_start_offset
+      end_mode: !input slot_5_end_mode
+      end_time: !input slot_5_end_time
+      end_offset: !input slot_5_end_offset
+    - enabled: "{{ is_state(slot_6_enabled_entity, 'on') }}"
+      season_mode: !input slot_6_season_mode
+      season_start: !input slot_6_season_start
+      season_end: !input slot_6_season_end
+      entities: !input slot_6_entities
+      days: !input slot_6_days
+      start_mode: !input slot_6_start_mode
+      start_time: !input slot_6_start_time
+      start_offset: !input slot_6_start_offset
+      end_mode: !input slot_6_end_mode
+      end_time: !input slot_6_end_time
+      end_offset: !input slot_6_end_offset
+    - enabled: "{{ is_state(slot_7_enabled_entity, 'on') }}"
+      season_mode: !input slot_7_season_mode
+      season_start: !input slot_7_season_start
+      season_end: !input slot_7_season_end
+      entities: !input slot_7_entities
+      days: !input slot_7_days
+      start_mode: !input slot_7_start_mode
+      start_time: !input slot_7_start_time
+      start_offset: !input slot_7_start_offset
+      end_mode: !input slot_7_end_mode
+      end_time: !input slot_7_end_time
+      end_offset: !input slot_7_end_offset
+    - enabled: "{{ is_state(slot_8_enabled_entity, 'on') }}"
+      season_mode: !input slot_8_season_mode
+      season_start: !input slot_8_season_start
+      season_end: !input slot_8_season_end
+      entities: !input slot_8_entities
+      days: !input slot_8_days
+      start_mode: !input slot_8_start_mode
+      start_time: !input slot_8_start_time
+      start_offset: !input slot_8_start_offset
+      end_mode: !input slot_8_end_mode
+      end_time: !input slot_8_end_time
+      end_offset: !input slot_8_end_offset
+    - enabled: "{{ is_state(slot_9_enabled_entity, 'on') }}"
+      season_mode: !input slot_9_season_mode
+      season_start: !input slot_9_season_start
+      season_end: !input slot_9_season_end
+      entities: !input slot_9_entities
+      days: !input slot_9_days
+      start_mode: !input slot_9_start_mode
+      start_time: !input slot_9_start_time
+      start_offset: !input slot_9_start_offset
+      end_mode: !input slot_9_end_mode
+      end_time: !input slot_9_end_time
+      end_offset: !input slot_9_end_offset
+    - enabled: "{{ is_state(slot_10_enabled_entity, 'on') }}"
+      season_mode: !input slot_10_season_mode
+      season_start: !input slot_10_season_start
+      season_end: !input slot_10_season_end
+      entities: !input slot_10_entities
+      days: !input slot_10_days
+      start_mode: !input slot_10_start_mode
+      start_time: !input slot_10_start_time
+      start_offset: !input slot_10_start_offset
+      end_mode: !input slot_10_end_mode
+      end_time: !input slot_10_end_time
+      end_offset: !input slot_10_end_offset
+  managed_entities: >-
+    {% set ns = namespace(items=[]) %}
+    {% for s in schedules if s.enabled | bool %}
+      {% for e in s.entities %}
+        {% if e not in ns.items %}{% set ns.items = ns.items + [e] %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+    {{ ns.items }}
+  desired_entities: >-
+    {% set ns = namespace(items=[]) %}
+    {% set now_ts = as_timestamp(now()) %}
+    {% set today = now().date() %}
+    {% set nr_raw = state_attr('sun.sun', 'next_rising') %}
+    {% set nsun_raw = state_attr('sun.sun', 'next_setting') %}
+    {% set nr = as_local(as_datetime(nr_raw)) if nr_raw else none %}
+    {% set nsun = as_local(as_datetime(nsun_raw)) if nsun_raw else none %}
+    {% if nr is not none %}
+      {% set sunrise_today = nr if nr.date() == today else nr - timedelta(days=1) %}
+    {% else %}
+      {% set sunrise_today = none %}
+    {% endif %}
+    {% if nsun is not none %}
+      {% set sunset_today = nsun if nsun.date() == today else nsun - timedelta(days=1) %}
+    {% else %}
+      {% set sunset_today = none %}
+    {% endif %}
+    {% for s in schedules if s.enabled | bool and s.entities | length > 0 %}
+      {% for day_delta in [0, -1] %}
+        {% set start_date = today + timedelta(days=day_delta) %}
+        {% set season_active = true %}
+        {% if s.season_mode == 'manual' %}
+          {% set season_start = as_datetime(s.season_start).date() %}
+          {% set season_end = as_datetime(s.season_end).date() %}
+          {% set season_active = season_start <= start_date <= season_end %}
+        {% elif s.season_mode == 'totensonntag' %}
+          {% set season_ns = namespace(active=false) %}
+          {% for season_year in [start_date.year - 1, start_date.year] %}
+            {% set nov27 = now().replace(year=season_year, month=11, day=27).date() %}
+            {% set first_advent = nov27 + timedelta(days=(6 - nov27.weekday()) % 7) %}
+            {% set season_start = first_advent - timedelta(days=6) %}
+            {% set season_end = now().replace(year=season_year + 1, month=1, day=6).date() %}
+            {% if season_start <= start_date <= season_end %}
+              {% set season_ns.active = true %}
+            {% endif %}
+          {% endfor %}
+          {% set season_active = season_ns.active %}
+        {% endif %}
+        {% set weekday = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][start_date.weekday()] %}
+        {% if season_active and weekday in s.days %}
+          {% if s.start_mode == 'time' %}
+            {% set start_dt = strptime(start_date|string ~ ' ' ~ s.start_time, '%Y-%m-%d %H:%M:%S') %}
+            {% set start_ts = as_timestamp(start_dt) %}
+          {% elif s.start_mode == 'sunrise' and sunrise_today is not none %}
+            {% set start_ts = as_timestamp(sunrise_today + timedelta(days=day_delta, minutes=s.start_offset)) %}
+          {% elif s.start_mode == 'sunset' and sunset_today is not none %}
+            {% set start_ts = as_timestamp(sunset_today + timedelta(days=day_delta, minutes=s.start_offset)) %}
+          {% else %}
+            {% set start_ts = none %}
+          {% endif %}
+          {% if s.end_mode == 'time' %}
+            {% set end_date = start_date + timedelta(days=1) if s.end_time <= s.start_time else start_date %}
+            {% set end_dt = strptime(end_date|string ~ ' ' ~ s.end_time, '%Y-%m-%d %H:%M:%S') %}
+            {% set end_ts = as_timestamp(end_dt) %}
+          {% elif s.end_mode == 'sunrise' and sunrise_today is not none %}
+            {% set end_dt = sunrise_today + timedelta(days=day_delta, minutes=s.end_offset) %}
+            {% set end_ts = as_timestamp(end_dt) %}
+          {% elif s.end_mode == 'sunset' and sunset_today is not none %}
+            {% set end_dt = sunset_today + timedelta(days=day_delta, minutes=s.end_offset) %}
+            {% set end_ts = as_timestamp(end_dt) %}
+          {% else %}
+            {% set end_ts = none %}
+          {% endif %}
+          {% if start_ts is not none and end_ts is not none %}
+            {% if end_ts <= start_ts %}
+              {% set end_dt = end_dt + timedelta(days=1) %}
+              {% set end_ts = as_timestamp(end_dt) %}
+            {% endif %}
+            {% if now_ts >= start_ts and now_ts < end_ts %}
+              {% for e in s.entities %}
+                {% if e not in ns.items %}{% set ns.items = ns.items + [e] %}{% endif %}
+              {% endfor %}
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+    {{ ns.items }}
+  entities_to_turn_off: >-
+    {% set desired = desired_entities if global_enabled | bool else [] %}
+    {{ managed_entities | reject('in', desired) | list }}
+
+condition: []
+
+action:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ global_enabled | bool }}"
+          - condition: template
+            value_template: "{{ desired_entities | count > 0 }}"
+        sequence:
+          - service: homeassistant.turn_on
+            target:
+              entity_id: "{{ desired_entities }}"
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ entities_to_turn_off | count > 0 }}"
+        sequence:
+          - service: homeassistant.turn_off
+            target:
+              entity_id: "{{ entities_to_turn_off }}"
