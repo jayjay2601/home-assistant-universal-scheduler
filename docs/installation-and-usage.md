@@ -33,6 +33,14 @@ Each of the three slots has its own:
 
 A negative sun offset means before the event; a positive offset means after it. Fixed-time fields are used only when the corresponding trigger is set to **Fixed time**.
 
+### How sunrise and sunset times are calculated
+
+When **Sunrise** or **Sunset** is selected, the scheduler does **not** use a fixed clock time. It reads the next sunrise or sunset calculated by Home Assistant's built-in Sun integration (`sun.sun`). Home Assistant calculates these times for the configured home location, and they change from day to day throughout the year.
+
+Make sure your home location is correct under **Settings → System → General → Home location** (the exact menu wording can vary by Home Assistant version). If the location is incorrect, the calculated sunrise and sunset times will also be incorrect. The optional offset is then applied relative to that day's calculated event: a negative value means before sunrise/sunset, and a positive value means after it.
+
+For more information, see the [official Home Assistant Sun integration documentation](https://www.home-assistant.io/integrations/sun/).
+
 ## Configure a season
 
 Each schedule has a custom name field for your own reference. Home Assistant keeps the remaining field headings numbered (Schedule 1–3); the custom name does not dynamically rename those headings.
