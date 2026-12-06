@@ -30,7 +30,7 @@ Each schedule has its own **Season** setting:
 
 - **All year** (default): no date restriction.
 - **Monday after Totensonntag to January 6**: calculates the Christmas season automatically each year. Totensonntag is the Sunday before the first Sunday of Advent; the season starts on the following Monday. January 6 is included.
-- **Manual date range**: choose a start and end date with the date selectors. Both dates are included. If the end date is earlier than the start date, the range is treated as crossing New Year (for example, November 20 through January 6).
+- **Manual date range**: choose a start and end date with the date selectors. Both dates are included. For a season that crosses New Year, choose an end date in the following year (for example, November 20, 2026 through January 6, 2027).
 
 Season restrictions are independent for each slot. A schedule must pass its season, weekday, and daily time checks before it can request its entities to be on. The dashboard enable switch still works as the separate manual on/off control.
 
