@@ -23,6 +23,31 @@ blueprint:
       selector:
         entity:
           domain: input_boolean
+    slot_1_season_mode:
+      name: Schedule 1 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_1_season_start:
+      name: Schedule 1 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_1_season_end:
+      name: Schedule 1 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
     slot_1_entities:
       name: Schedule 1 – target entities
       default: []
@@ -114,6 +139,31 @@ blueprint:
       selector:
         entity:
           domain: input_boolean
+    slot_2_season_mode:
+      name: Schedule 2 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_2_season_start:
+      name: Schedule 2 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_2_season_end:
+      name: Schedule 2 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
     slot_2_entities:
       name: Schedule 2 – target entities
       default: []
@@ -205,6 +255,31 @@ blueprint:
       selector:
         entity:
           domain: input_boolean
+    slot_3_season_mode:
+      name: Schedule 3 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_3_season_start:
+      name: Schedule 3 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_3_season_end:
+      name: Schedule 3 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
     slot_3_entities:
       name: Schedule 3 – target entities
       default: []
@@ -296,6 +371,31 @@ blueprint:
       selector:
         entity:
           domain: input_boolean
+    slot_4_season_mode:
+      name: Schedule 4 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_4_season_start:
+      name: Schedule 4 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_4_season_end:
+      name: Schedule 4 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
     slot_4_entities:
       name: Schedule 4 – target entities
       default: []
@@ -387,6 +487,31 @@ blueprint:
       selector:
         entity:
           domain: input_boolean
+    slot_5_season_mode:
+      name: Schedule 5 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_5_season_start:
+      name: Schedule 5 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_5_season_end:
+      name: Schedule 5 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
     slot_5_entities:
       name: Schedule 5 – target entities
       default: []
@@ -478,6 +603,31 @@ blueprint:
       selector:
         entity:
           domain: input_boolean
+    slot_6_season_mode:
+      name: Schedule 6 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_6_season_start:
+      name: Schedule 6 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_6_season_end:
+      name: Schedule 6 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
     slot_6_entities:
       name: Schedule 6 – target entities
       default: []
@@ -569,6 +719,31 @@ blueprint:
       selector:
         entity:
           domain: input_boolean
+    slot_7_season_mode:
+      name: Schedule 7 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_7_season_start:
+      name: Schedule 7 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_7_season_end:
+      name: Schedule 7 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
     slot_7_entities:
       name: Schedule 7 – target entities
       default: []
@@ -660,6 +835,31 @@ blueprint:
       selector:
         entity:
           domain: input_boolean
+    slot_8_season_mode:
+      name: Schedule 8 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_8_season_start:
+      name: Schedule 8 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_8_season_end:
+      name: Schedule 8 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
     slot_8_entities:
       name: Schedule 8 – target entities
       default: []
@@ -751,6 +951,31 @@ blueprint:
       selector:
         entity:
           domain: input_boolean
+    slot_9_season_mode:
+      name: Schedule 9 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_9_season_start:
+      name: Schedule 9 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_9_season_end:
+      name: Schedule 9 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
     slot_9_entities:
       name: Schedule 9 – target entities
       default: []
@@ -842,6 +1067,31 @@ blueprint:
       selector:
         entity:
           domain: input_boolean
+    slot_10_season_mode:
+      name: Schedule 10 – season
+      description: Restrict this schedule to a season, or leave it active all year.
+      default: none
+      selector:
+        select:
+          options:
+            - label: All year
+              value: none
+            - label: Manual date range
+              value: manual
+            - label: Monday after Totensonntag to January 6
+              value: totensonntag
+    slot_10_season_start:
+      name: Schedule 10 – manual season start
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-01"
+      selector:
+        date:
+    slot_10_season_end:
+      name: Schedule 10 – manual season end
+      description: Used only when season is set to Manual date range.
+      default: "2026-01-06"
+      selector:
+        date:
     slot_10_entities:
       name: Schedule 10 – target entities
       default: []
@@ -971,8 +1221,10 @@ variables:
   slot_9_enabled_entity: !input slot_9_enabled_entity
   slot_10_enabled_entity: !input slot_10_enabled_entity
   schedules:
-  schedules:
     - enabled: "{{ is_state(slot_1_enabled_entity, 'on') }}"
+      season_mode: !input slot_1_season_mode
+      season_start: !input slot_1_season_start
+      season_end: !input slot_1_season_end
       entities: !input slot_1_entities
       days: !input slot_1_days
       start_mode: !input slot_1_start_mode
@@ -982,6 +1234,9 @@ variables:
       end_time: !input slot_1_end_time
       end_offset: !input slot_1_end_offset
     - enabled: "{{ is_state(slot_2_enabled_entity, 'on') }}"
+      season_mode: !input slot_2_season_mode
+      season_start: !input slot_2_season_start
+      season_end: !input slot_2_season_end
       entities: !input slot_2_entities
       days: !input slot_2_days
       start_mode: !input slot_2_start_mode
@@ -991,6 +1246,9 @@ variables:
       end_time: !input slot_2_end_time
       end_offset: !input slot_2_end_offset
     - enabled: "{{ is_state(slot_3_enabled_entity, 'on') }}"
+      season_mode: !input slot_3_season_mode
+      season_start: !input slot_3_season_start
+      season_end: !input slot_3_season_end
       entities: !input slot_3_entities
       days: !input slot_3_days
       start_mode: !input slot_3_start_mode
@@ -1000,6 +1258,9 @@ variables:
       end_time: !input slot_3_end_time
       end_offset: !input slot_3_end_offset
     - enabled: "{{ is_state(slot_4_enabled_entity, 'on') }}"
+      season_mode: !input slot_4_season_mode
+      season_start: !input slot_4_season_start
+      season_end: !input slot_4_season_end
       entities: !input slot_4_entities
       days: !input slot_4_days
       start_mode: !input slot_4_start_mode
@@ -1009,6 +1270,9 @@ variables:
       end_time: !input slot_4_end_time
       end_offset: !input slot_4_end_offset
     - enabled: "{{ is_state(slot_5_enabled_entity, 'on') }}"
+      season_mode: !input slot_5_season_mode
+      season_start: !input slot_5_season_start
+      season_end: !input slot_5_season_end
       entities: !input slot_5_entities
       days: !input slot_5_days
       start_mode: !input slot_5_start_mode
@@ -1018,6 +1282,9 @@ variables:
       end_time: !input slot_5_end_time
       end_offset: !input slot_5_end_offset
     - enabled: "{{ is_state(slot_6_enabled_entity, 'on') }}"
+      season_mode: !input slot_6_season_mode
+      season_start: !input slot_6_season_start
+      season_end: !input slot_6_season_end
       entities: !input slot_6_entities
       days: !input slot_6_days
       start_mode: !input slot_6_start_mode
@@ -1027,6 +1294,9 @@ variables:
       end_time: !input slot_6_end_time
       end_offset: !input slot_6_end_offset
     - enabled: "{{ is_state(slot_7_enabled_entity, 'on') }}"
+      season_mode: !input slot_7_season_mode
+      season_start: !input slot_7_season_start
+      season_end: !input slot_7_season_end
       entities: !input slot_7_entities
       days: !input slot_7_days
       start_mode: !input slot_7_start_mode
@@ -1036,6 +1306,9 @@ variables:
       end_time: !input slot_7_end_time
       end_offset: !input slot_7_end_offset
     - enabled: "{{ is_state(slot_8_enabled_entity, 'on') }}"
+      season_mode: !input slot_8_season_mode
+      season_start: !input slot_8_season_start
+      season_end: !input slot_8_season_end
       entities: !input slot_8_entities
       days: !input slot_8_days
       start_mode: !input slot_8_start_mode
@@ -1045,6 +1318,9 @@ variables:
       end_time: !input slot_8_end_time
       end_offset: !input slot_8_end_offset
     - enabled: "{{ is_state(slot_9_enabled_entity, 'on') }}"
+      season_mode: !input slot_9_season_mode
+      season_start: !input slot_9_season_start
+      season_end: !input slot_9_season_end
       entities: !input slot_9_entities
       days: !input slot_9_days
       start_mode: !input slot_9_start_mode
@@ -1054,6 +1330,9 @@ variables:
       end_time: !input slot_9_end_time
       end_offset: !input slot_9_end_offset
     - enabled: "{{ is_state(slot_10_enabled_entity, 'on') }}"
+      season_mode: !input slot_10_season_mode
+      season_start: !input slot_10_season_start
+      season_end: !input slot_10_season_end
       entities: !input slot_10_entities
       days: !input slot_10_days
       start_mode: !input slot_10_start_mode
@@ -1089,6 +1368,29 @@ variables:
       {% set sunset_today = none %}
     {% endif %}
     {% for s in schedules if s.enabled | bool and s.entities | length > 0 %}
+      {% set season_active = true %}
+      {% if s.season_mode == 'manual' %}
+        {% set season_start = as_datetime(s.season_start).date() %}
+        {% set season_end = as_datetime(s.season_end).date() %}
+        {% if season_end >= season_start %}
+          {% set season_active = season_start <= today <= season_end %}
+        {% else %}
+          {% set season_active = today >= season_start or today <= season_end %}
+        {% endif %}
+      {% elif s.season_mode == 'totensonntag' %}
+        {% set season_ns = namespace(active=false) %}
+        {% for season_year in [now().year - 1, now().year] %}
+          {% set nov27 = now().replace(year=season_year, month=11, day=27).date() %}
+          {% set first_advent = nov27 + timedelta(days=(6 - nov27.weekday()) % 7) %}
+          {% set season_start = first_advent - timedelta(days=6) %}
+          {% set season_end = now().replace(year=season_year + 1, month=1, day=6).date() %}
+          {% if season_start <= today <= season_end %}
+            {% set season_ns.active = true %}
+          {% endif %}
+        {% endfor %}
+        {% set season_active = season_ns.active %}
+      {% endif %}
+      {% if season_active %}
       {% for day_delta in [0, -1] %}
         {% set start_date = today + timedelta(days=day_delta) %}
         {% set weekday = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'][start_date.weekday()] %}
@@ -1129,6 +1431,7 @@ variables:
           {% endif %}
         {% endif %}
       {% endfor %}
+      {% endif %}
     {% endfor %}
     {{ ns.items }}
   entities_to_turn_off: >-
