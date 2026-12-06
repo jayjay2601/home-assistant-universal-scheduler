@@ -20,8 +20,19 @@ Each of the ten slots has its own:
 - Start trigger: fixed time, sunrise, or sunset.
 - End trigger: fixed time, sunrise, or sunset.
 - Start and end sun offsets in minutes.
+- Season mode: all year, automatic Christmas season, or manual date range.
 
 A negative sun offset means before the event; a positive offset means after it. Fixed-time fields are used only when the corresponding trigger is set to **Fixed time**.
+
+## Configure a season
+
+Each schedule has its own **Season** setting:
+
+- **All year** (default): no date restriction.
+- **Monday after Totensonntag to January 6**: calculates the Christmas season automatically each year. Totensonntag is the Sunday before the first Sunday of Advent; the season starts on the following Monday. January 6 is included.
+- **Manual date range**: choose a start and end date with the date selectors. Both dates are included. If the end date is earlier than the start date, the range is treated as crossing New Year (for example, November 20 through January 6).
+
+Season restrictions are independent for each slot. A schedule must pass its season, weekday, and daily time checks before it can request its entities to be on. The dashboard enable switch still works as the separate manual on/off control.
 
 ## Create the dashboard switches
 
