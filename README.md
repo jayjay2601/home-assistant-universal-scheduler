@@ -9,6 +9,7 @@ A flexible Home Assistant automation blueprint for time-based control of lights,
 - Multiple independent schedule slots, each with its own target entities.
 - Fixed clock times and sunrise/sunset triggers with positive or negative offsets.
 - Individual weekday selection per schedule.
+- Optional per-schedule seasonal restrictions: automatic Totensonntag-to-January-6 season or manual date range.
 - Per-schedule and global dashboard enable/disable controls using `input_boolean` helpers.
 - Overnight schedule windows.
 - Overlap-safe control: an entity remains on while at least one enabled schedule requests it to be on.
