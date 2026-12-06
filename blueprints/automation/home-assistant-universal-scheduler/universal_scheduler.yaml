@@ -1078,6 +1078,9 @@ variables:
       {% endfor %}
     {% endfor %}
     {{ ns.items }}
+  entities_to_turn_off: >-
+    {% set desired = desired_entities if global_enabled else [] %}
+    {{ managed_entities | reject('in', desired) | list }}
 
 condition: []
 
@@ -1095,10 +1098,8 @@ action:
   - choose:
       - conditions:
           - condition: template
-            value_template: "{{ managed_entities | count > 0 }}"
+            value_template: "{{ entities_to_turn_off | count > 0 }}"
         sequence:
           - service: homeassistant.turn_off
             target:
-              entity_id: >-
-                {% set desired = desired_entities if global_enabled else [] %}
-                {{ managed_entities | reject('in', desired) | list }}
+              entity_id: "{{ entities_to_turn_off }}"
