@@ -4,7 +4,8 @@ blueprint:
     Controls up to ten independent entity schedules using fixed times or
     sunrise/sunset with offsets. Supports weekday selection and overnight
     intervals. Entities remain on while any enabled schedule currently
-    requests them. Evaluated once per minute.
+    requests them. Dashboard input_boolean helpers provide live global and
+    per-schedule controls; also evaluated every minute as a backup.
   domain: automation
   author: jayjay2601
   source_url: https://github.com/jayjay2601/home-assistant-universal-scheduler
