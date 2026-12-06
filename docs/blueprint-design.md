@@ -13,9 +13,14 @@ Each slot is intended to support:
 - Start and end trigger modes: fixed time, sunrise, or sunset.
 - Sun offsets in minutes (negative values mean earlier; positive values mean later).
 - Weekday selection.
+- Optional season restriction: all year, manual date range, or automatic Monday after Totensonntag through January 6.
 - Windows that cross midnight.
 
 The initial blueprint will use a fixed number of configurable slots because Home Assistant blueprint inputs are declared statically.
+
+## Seasonal eligibility
+
+Each schedule can optionally be limited to a season. The automatic Christmas season starts on the Monday after Totensonntag (the Sunday before the first Sunday of Advent) and includes January 6. The manual mode uses the configured start and end dates; an end date earlier than the start date is treated as a range crossing New Year. Season eligibility is evaluated independently from the daily time window and weekday selection.
 
 ## Global behavior
 
