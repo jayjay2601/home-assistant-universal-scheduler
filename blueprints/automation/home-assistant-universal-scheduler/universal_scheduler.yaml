@@ -925,6 +925,7 @@ trigger:
     event: start
 
 variables:
+  global_enabled: !input global_enabled
   schedules:
     - enabled: !input slot_1_enabled
       entities: !input slot_1_entities
