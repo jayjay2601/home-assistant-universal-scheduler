@@ -1063,21 +1063,18 @@ variables:
             {% set end_dt = strptime(end_date|string ~ ' ' ~ s.end_time, '%Y-%m-%d %H:%M:%S') %}
             {% set end_ts = as_timestamp(end_dt) %}
           {% elif s.end_mode == 'sunrise' and sunrise_today is not none %}
-            {% set end_ts = as_timestamp(sunrise_today + timedelta(days=day_delta, minutes=s.end_offset)) %}
+            {% set end_dt = sunrise_today + timedelta(days=day_delta, minutes=s.end_offset) %}
+            {% set end_ts = as_timestamp(end_dt) %}
           {% elif s.end_mode == 'sunset' and sunset_today is not none %}
-            {% set end_ts = as_timestamp(sunset_today + timedelta(days=day_delta, minutes=s.end_offset)) %}
+            {% set end_dt = sunset_today + timedelta(days=day_delta, minutes=s.end_offset) %}
+            {% set end_ts = as_timestamp(end_dt) %}
           {% else %}
             {% set end_ts = none %}
           {% endif %}
           {% if start_ts is not none and end_ts is not none %}
             {% if end_ts <= start_ts %}
-              {% if s.end_mode == 'time' %}
-                {% set end_date = start_date + timedelta(days=1) %}
-                {% set end_dt = strptime(end_date|string ~ ' ' ~ s.end_time, '%Y-%m-%d %H:%M:%S') %}
-                {% set end_ts = as_timestamp(end_dt) %}
-              {% else %}
-                {% set end_ts = as_timestamp(as_local(as_datetime(end_ts)) + timedelta(days=1)) %}
-              {% endif %}
+              {% set end_dt = end_dt + timedelta(days=1) %}
+              {% set end_ts = as_timestamp(end_dt) %}
             {% endif %}
             {% if now_ts >= start_ts and now_ts < end_ts %}
               {% for e in s.entities %}
