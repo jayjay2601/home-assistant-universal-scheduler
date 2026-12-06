@@ -20,7 +20,7 @@ The initial blueprint will use a fixed number of configurable slots because Home
 
 ## Seasonal eligibility
 
-Each schedule can optionally be limited to a season. The automatic Christmas season starts on the Monday after Totensonntag (the Sunday before the first Sunday of Advent) and includes January 6. The manual mode uses the configured start and end dates; an end date earlier than the start date is treated as a range crossing New Year. Season eligibility is evaluated independently from the daily time window and weekday selection.
+Each schedule can optionally be limited to a season. The automatic Christmas season starts on the Monday after Totensonntag (the Sunday before the first Sunday of Advent) and includes January 6. The manual mode uses inclusive configured start and end dates; for a range crossing New Year, select an end date in the following calendar year. Season eligibility is evaluated independently from the daily time window and weekday selection.
 
 ## Global behavior
 
